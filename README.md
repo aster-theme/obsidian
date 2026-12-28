@@ -23,6 +23,13 @@ In addition to all built-in Obsidian callouts (recolored with Aster's planet hue
 | `[!study]` | Blue |
 | `[!exam]`, `[!deadline]` | Warm Yellow |
 
+## Notion Subject Dots
+
+Match your subjects in Obsidian to the exact 10 Notion subject colors from Orbit & Comet (`pink`, `blue`, `green`, `orange`, `purple`, `red`, `yellow`, `brown`, `gray`, `lightgray`):
+
+- **With Iconic:** Pick the `circle` (`lucide-circle`) icon on any folder or note and choose a color — Aster renders it as a solid filled subject dot in the file explorer, tab bar, and inline title.
+- **Without plugins:** Add `cssclasses: [subject-blue]` (or `subject-pink`, `subject-green`, `subject-orange`, `subject-purple`, `subject-red`, `subject-yellow`, `subject-brown`, `subject-gray`, `subject-lightgray`) to a note's frontmatter to show the matching dot beside its title.
+
 ## Style Settings
 
 If you use the **Style Settings** plugin, Aster exposes optional toggles under **Aster**:

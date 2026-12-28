@@ -219,6 +219,18 @@ body.aster-body-sans {
   --aster-brown: #94694f;
   --aster-steel: #6d83b0;
 
+  /* Exact 10 Notion subject colors (matching Orbit & Comet) */
+  --aster-notion-pink: #c14c8a;
+  --aster-notion-blue: #337ea9;
+  --aster-notion-green: #448361;
+  --aster-notion-orange: #d9730d;
+  --aster-notion-purple: #9065b0;
+  --aster-notion-red: #d44c47;
+  --aster-notion-yellow: #cb912f;
+  --aster-notion-brown: #9f6b53;
+  --aster-notion-gray: #a6a299;
+  --aster-notion-lightgray: #c7c4bd;
+
   /* Obsidian base color tokens (also picked up by Iconic & callouts) */
   --color-red: #d44c47;
   --color-red-rgb: 212, 76, 71;
@@ -436,6 +448,18 @@ body.aster-body-sans {
   --aster-slate: #9badbe;
   --aster-brown: #c3a08b;
   --aster-steel: #a4b4d6;
+
+  /* Exact 10 Notion subject colors (dark mode) */
+  --aster-notion-pink: #e08bb6;
+  --aster-notion-blue: #7db1d3;
+  --aster-notion-green: #7fb596;
+  --aster-notion-orange: #e69b54;
+  --aster-notion-purple: #b79ad2;
+  --aster-notion-red: #dc8a85;
+  --aster-notion-yellow: #d9ac58;
+  --aster-notion-brown: #c3a08b;
+  --aster-notion-gray: #a3a19b;
+  --aster-notion-lightgray: #7c7a75;
 
   /* Obsidian base color tokens */
   --color-red: #dc8a85;
@@ -1496,6 +1520,48 @@ input.prompt-input {
   color: var(--aster-tabink);
   border-radius: 8px;
 }
+
+/* Iconic — solid filled Orbit/Comet subject circles when using lucide-circle */
+.iconic-icon > svg.lucide-circle {
+  fill: currentColor;
+  stroke: none;
+  width: 10px;
+  height: 10px;
+}
+
+.workspace-tab-header-inner-icon.iconic-icon > svg.lucide-circle {
+  width: 9px;
+  height: 9px;
+}
+
+.iconic-title-wrapper > .iconic-icon > svg.lucide-circle {
+  width: 14px;
+  height: 14px;
+}
+
+/* Per-note Notion Subject Color Dots (via frontmatter cssclasses: [subject-blue], etc.) */
+.markdown-preview-view[class*="subject-"] .inline-title::before,
+.markdown-source-view[class*="subject-"] .inline-title::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  margin-right: 10px;
+  vertical-align: 2px;
+  background-color: var(--subject-dot-color, var(--aster-notion-pink));
+}
+
+.subject-pink      { --subject-dot-color: var(--aster-notion-pink); }
+.subject-blue      { --subject-dot-color: var(--aster-notion-blue); }
+.subject-green     { --subject-dot-color: var(--aster-notion-green); }
+.subject-orange    { --subject-dot-color: var(--aster-notion-orange); }
+.subject-purple    { --subject-dot-color: var(--aster-notion-purple); }
+.subject-red       { --subject-dot-color: var(--aster-notion-red); }
+.subject-yellow    { --subject-dot-color: var(--aster-notion-yellow); }
+.subject-brown     { --subject-dot-color: var(--aster-notion-brown); }
+.subject-gray      { --subject-dot-color: var(--aster-notion-gray); }
+.subject-lightgray { --subject-dot-color: var(--aster-notion-lightgray); }
 
 /* Focus Ring Accessibility (Orbit/Comet style) */
 :focus-visible {
