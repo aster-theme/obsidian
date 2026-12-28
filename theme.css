@@ -17,14 +17,57 @@
   unicode-range: U+0000-00FF, U+2000-209F, U+20D0-22FF;
 }
 /* ==========================================================================
-   Aster for Obsidian — Warm, calm theme from aster-theme (matching Orbit & Comet)
-   Light & Dark modes · Embedded JetBrains Mono · Planet semantic palette
+   Aster for Obsidian — v1.0.0
+   https://github.com/aster-theme/obsidian
+   Warm paper & charcoal theme crafted from Orbit & Comet with
+   Underwater-inspired floating card layout & minimal 1.75px callout icons.
    ========================================================================== */
 
 /* @settings
 name: Aster
 id: aster-theme
 settings:
+  - id: aster-feel-heading
+    title: Color Feel & Headings
+    type: heading
+    level: 2
+    collapsed: false
+  - id: aster-heading-style
+    title: Color Feel
+    description: Choose your preferred Aster color feel and heading style.
+    type: class-select
+    allowEmpty: false
+    default: aster-halo
+    options:
+      - label: Halo — Underlined H1, pastel pill H2-H5, plain green H6
+        value: aster-halo
+      - label: Mist — Soft, muted, dusty tones
+        value: aster-mist
+      - label: Gleam — Brighter, livelier accents
+        value: aster-gleam
+      - label: Still — Quiet monochrome Orbit & Comet ink
+        value: aster-still
+  - id: aster-highlight-color
+    title: Highlight Color (==mark==)
+    description: Choose the pastel color used for ==highlighted== key terms.
+    type: class-select
+    allowEmpty: false
+    default: aster-hl-rose
+    options:
+      - label: Blush Rose (Comet default)
+        value: aster-hl-rose
+      - label: Sunbeam Yellow
+        value: aster-hl-yellow
+      - label: Warm Peach
+        value: aster-hl-peach
+      - label: Sage Mint
+        value: aster-hl-green
+      - label: Seafoam Teal
+        value: aster-hl-teal
+      - label: Sky Blue
+        value: aster-hl-blue
+      - label: Sleep Lavender
+        value: aster-hl-purple
   - id: aster-typography-heading
     title: Typography
     type: heading
@@ -32,38 +75,46 @@ settings:
     collapsed: false
   - id: aster-body-sans
     title: Use system sans-serif for note body text
-    description: By default, Aster uses JetBrains Mono everywhere like Orbit & Comet. Enable to switch note body prose to clean sans-serif while keeping JetBrains Mono for UI, headings, and code.
+    description: Keep JetBrains Mono for UI, headings, and code while switching body prose to sans-serif.
     type: class-toggle
-  - id: aster-colorful-headings
-    title: Planet-colored headings
-    description: Tint H1-H6 using Orbit & Comet's rose, blue, teal, purple, and orange accents.
+  - id: aster-left-title
+    title: Left-align inline note titles
+    description: By default inline note titles are centered (Underwater style). Enable to left-align.
     type: class-toggle
-  - id: aster-ui-heading
+  - id: aster-layout-heading
     title: Workspace & Flourishes
     type: heading
     level: 2
     collapsed: false
-  - id: aster-hide-star
-    title: Hide empty-tab Aster star
-    description: Hide the smiling star & dotted orbit emblem on empty new tabs.
+  - id: aster-flat-layout
+    title: Classic flat workspace layout
+    description: Disable floating rounded cards and use a flat hairline-divided layout instead.
     type: class-toggle
   - id: aster-dot-canvas
     title: Subtle dotted paper in notes
     description: Add Comet's subtle scratchpad dot grid behind the note editor.
     type: class-toggle
+  - id: aster-hide-star
+    title: Hide empty-tab Aster sparkle
+    description: Hide the four-point smiling sparkle emblem on empty new tabs.
+    type: class-toggle
   - id: aster-compact-sidebar
     title: Compact file explorer
-    description: Slightly tighter vertical spacing in the file tree and outline.
+    description: Tighter vertical spacing in the file tree and outline.
+    type: class-toggle
+  - id: aster-table-left-header
+    title: Style left table column as header
+    description: Highlight the leftmost column of tables like the top header row (or use [!table|left] per table).
     type: class-toggle
 */
 
 /* ==========================================================================
-   1. DESIGN TOKENS — Exact Orbit & Comet Palette
+   1. DESIGN TOKENS — Aster Palette (Orbit & Comet + Underwater Harmony)
    ========================================================================== */
 
 :root,
 body {
-  /* Fonts */
+  /* Typography */
   --aster-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --aster-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
 
@@ -75,52 +126,53 @@ body {
   --font-text: var(--aster-font-mono);
   --font-monospace: var(--aster-font-mono);
 
-  /* Signature shared accents (identical across light & dark) */
+  /* Shared Blush & Rose Accents */
   --aster-btn: #e6b3c0;
   --aster-on: #1f1d1a;
   --aster-hot: #cc7b91;
 
-  /* Accent HSL base (matches --aster-hot #cc7b91) */
   --accent-h: 344;
   --accent-s: 45%;
   --accent-l: 64%;
 
-  /* Radii — Orbit & Comet soft geometric feel */
+  /* Radii */
   --radius-s: 6px;
   --radius-m: 8px;
-  --radius-l: 12px;
+  --radius-l: 13px;
   --radius-xl: 16px;
   --input-radius: 8px;
   --button-radius: 8px;
-  --tab-radius: 8px;
-  --tab-radius-active: 8px;
-  --callout-radius: 12px;
-  --checkbox-radius: 6px;
+  --tab-radius: 9px;
+  --tab-radius-active: 9px;
+  --tab-curve: 0px;
+  --tab-outline-width: 0px;
+  --callout-radius: 13px;
+  --checkbox-radius: 5px;
   --modal-radius: 16px;
-  --prompt-border-width: 1px;
+  --table-border-radius: 10px;
 
-  /* Typography sizing & rhythm */
+  /* Sizing & Rhythm */
   --font-text-size: 14.5px;
   --font-ui-smaller: 11.5px;
   --font-ui-small: 12.5px;
   --font-ui-medium: 13.5px;
   --font-ui-large: 16px;
-  --line-height-normal: 1.6;
+  --line-height-normal: 1.62;
   --line-height-tight: 1.35;
-  --file-line-width: 740px;
+  --file-line-width: 750px;
 
   /* Headings */
   --inline-title-size: 1.85em;
   --inline-title-line-height: 1.25;
   --inline-title-weight: 700;
-  --inline-title-margin-bottom: 0.65em;
+  --inline-title-margin-bottom: 0.9em;
 
-  --h1-size: 1.55em;
-  --h2-size: 1.3em;
+  --h1-size: 1.5em;
+  --h2-size: 1.28em;
   --h3-size: 1.12em;
   --h4-size: 1.02em;
-  --h5-size: 0.94em;
-  --h6-size: 0.88em;
+  --h5-size: 0.95em;
+  --h6-size: 0.9em;
 
   --h1-weight: 700;
   --h2-weight: 600;
@@ -129,24 +181,23 @@ body {
   --h5-weight: 600;
   --h6-weight: 600;
 
-  --h1-line-height: 1.25;
-  --h2-line-height: 1.3;
+  --h1-line-height: 1.3;
+  --h2-line-height: 1.35;
   --h3-line-height: 1.35;
   --h4-line-height: 1.4;
   --h5-line-height: 1.45;
   --h6-line-height: 1.45;
 
-  --bold-weight: 600;
-  --link-decoration: underline;
-  --link-decoration-thickness: 1.25px;
-  --link-external-decoration: underline;
+  --bold-weight: 700;
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  --link-external-decoration: none;
+  --link-external-decoration-hover: underline;
 
-  /* Layout chrome */
-  --ribbon-width: 46px;
+  /* Layout Chrome */
+  --ribbon-width: 44px;
   --header-height: 42px;
-  --tab-outline-width: 0px;
-  --tab-curve: 0px;
-  --divider-width: 1px;
+  --divider-width: 0px;
   --divider-width-hover: 2px;
   --border-width: 1px;
   --nav-item-padding: 6px 10px;
@@ -159,19 +210,17 @@ body {
   --hr-thickness: 1.5px;
   --table-border-width: 1px;
   --table-header-weight: 600;
-  --table-column-min-width: 6ch;
   --tag-padding-x: 0.6em;
-  --tag-padding-y: 0.2em;
+  --tag-padding-y: 0.18em;
   --tag-radius: 6px;
   --tag-size: 0.85em;
   --tag-weight: 500;
   --callout-border-width: 0px;
-  --callout-padding: 13px 16px 13px 18px;
+  --callout-padding: 12px 16px 12px 18px;
   --callout-title-padding: 0;
   --callout-content-padding: 4px 0 0 0;
 }
 
-/* Optional sans-serif body toggle (Style Settings) */
 body.aster-body-sans {
   --font-text-theme: var(--aster-font-sans);
   --font-text: var(--aster-font-sans);
@@ -179,47 +228,106 @@ body.aster-body-sans {
 }
 
 /* --------------------------------------------------------------------------
-   LIGHT MODE — Crisp warm paper (#fff / #f7f7f5 / #37352f)
+   LIGHT MODE — Warm Paper (#ffffff cards on #f1f1ef frame)
    -------------------------------------------------------------------------- */
 
 .theme-light {
   color-scheme: light;
 
-  /* Orbit / Comet core tokens */
+  /* Surfaces */
+  --aster-frame: #f1f1ef;
   --aster-bg: #ffffff;
+  --aster-pale: #f7f7f5;
+  --aster-soft: #f1f1ef;
+  --aster-dayband: #ecebe8;
+  --aster-rule: #e3e2de;
+  --aster-edge: #d3d2cd;
   --aster-ink: #37352f;
   --aster-dim: #6f6e69;
   --aster-faint: #98968f;
-  --aster-soft: #f1f1ef;
-  --aster-pale: #f7f7f5;
-  --aster-rule: #e3e2de;
-  --aster-edge: #d3d2cd;
+
+  /* Blush & Rose Accents */
   --aster-pick: #f7e4e9;
   --aster-ring: #dfa3b3;
   --aster-tint: #faeef1;
   --aster-tab: #f6e3e8;
   --aster-tabink: #8f3f57;
-  --aster-good: #448361;
-  --aster-bad: #c4554d;
-  --aster-day: #fbf3db;
-  --aster-okbg: #e6f1ea;
-  --aster-nobg: #f9e9e7;
-  --aster-grey: #e3e2de;
 
-  /* Planet / category semantic hues */
+  /* Harmonious Underwater x Aster Accents */
+  --aster-love: #b56178;
+  --aster-love-rgb: 181, 97, 120;
+  --aster-rose: #cc7b91;
+  --aster-rose-rgb: 204, 123, 145;
+  --aster-gold: #c79244;
+  --aster-gold-rgb: 199, 146, 68;
+  --aster-sun: #e5a812;
+  --aster-sun-rgb: 229, 168, 18;
+  --aster-pine: #5d87a4;
+  --aster-pine-rgb: 93, 135, 164;
+  --aster-foam: #458a85;
+  --aster-foam-rgb: 69, 138, 133;
+  --aster-iris: #8a74b8;
+  --aster-iris-rgb: 138, 116, 184;
+  --aster-sage: #448361;
+  --aster-sage-rgb: 68, 131, 97;
+
+  /* Planet Hues */
   --aster-red: #d44c47;
+  --aster-red-rgb: 212, 76, 71;
   --aster-orange: #cf7020;
+  --aster-orange-rgb: 207, 112, 32;
   --aster-yellow: #cb912f;
+  --aster-yellow-rgb: 203, 145, 47;
   --aster-green: #448361;
+  --aster-green-rgb: 68, 131, 97;
   --aster-teal: #2f8f8a;
+  --aster-teal-rgb: 47, 143, 138;
   --aster-blue: #337ea9;
+  --aster-blue-rgb: 51, 126, 169;
   --aster-purple: #8a66ad;
+  --aster-purple-rgb: 138, 102, 173;
   --aster-pink: #c0567f;
+  --aster-pink-rgb: 192, 86, 127;
   --aster-slate: #5f7488;
-  --aster-brown: #94694f;
+  --aster-slate-rgb: 95, 116, 136;
   --aster-steel: #6d83b0;
+  --aster-steel-rgb: 109, 131, 176;
+  --aster-brown: #94694f;
+  --aster-brown-rgb: 148, 105, 79;
+  --aster-gray: #85837d;
+  --aster-gray-rgb: 133, 131, 125;
 
-  /* Exact 10 Notion subject colors (matching Orbit & Comet) */
+  /* Soft Pastel Surfaces (Orbit tints) */
+  --aster-pink-bg: #faeef1;
+  --aster-blue-bg: #e7f3f8;
+  --aster-steel-bg: #edf1f7;
+  --aster-teal-bg: #eaf4f3;
+  --aster-green-bg: #e6f1ea;
+  --aster-yellow-bg: #fbf3db;
+  --aster-sun-bg: #fff8d6;
+  --aster-orange-bg: #fbecdd;
+  --aster-red-bg: #fdebec;
+  --aster-purple-bg: #f1edfa;
+  --aster-brown-bg: #f5efe9;
+  --aster-slate-bg: #f1f3f5;
+  --aster-gray-bg: #f1f1ef;
+
+  /* Halo Header Pills (Light — crisp pastel + subtle ring border) */
+  --aster-halo2-bg: #f5dce3; --aster-halo2-bd: #e6b8c6; --aster-halo2-ink: #a84866;
+  --aster-halo3-bg: #f8e8c4; --aster-halo3-bd: #e6cb8e; --aster-halo3-ink: #9e6b1d;
+  --aster-halo4-bg: #d7ebf6; --aster-halo4-bd: #a8d0e6; --aster-halo4-ink: #2b6b92;
+  --aster-halo5-bg: #e6def7; --aster-halo5-bd: #c7b6eb; --aster-halo5-ink: #6f54a3;
+
+  /* Highlight color options (Light) */
+  --aster-hl-rose: #f7e4e9;
+  --aster-hl-yellow: #fff0b8;
+  --aster-hl-peach: #fce2c7;
+  --aster-hl-green: #d7ecd9;
+  --aster-hl-teal: #d4eeec;
+  --aster-hl-blue: #d6eaf7;
+  --aster-hl-purple: #e5dcf8;
+
+  /* Notion 10 Subject Colors */
   --aster-notion-pink: #c14c8a;
   --aster-notion-blue: #337ea9;
   --aster-notion-green: #448361;
@@ -231,23 +339,23 @@ body.aster-body-sans {
   --aster-notion-gray: #a6a299;
   --aster-notion-lightgray: #c7c4bd;
 
-  /* Obsidian base color tokens (also picked up by Iconic & callouts) */
-  --color-red: #d44c47;
-  --color-red-rgb: 212, 76, 71;
-  --color-orange: #cf7020;
-  --color-orange-rgb: 207, 112, 32;
-  --color-yellow: #cb912f;
-  --color-yellow-rgb: 203, 145, 47;
-  --color-green: #448361;
-  --color-green-rgb: 68, 131, 97;
-  --color-cyan: #2f8f8a;
-  --color-cyan-rgb: 47, 143, 138;
-  --color-blue: #337ea9;
-  --color-blue-rgb: 51, 126, 169;
-  --color-purple: #8a66ad;
-  --color-purple-rgb: 138, 102, 173;
-  --color-pink: #c0567f;
-  --color-pink-rgb: 192, 86, 127;
+  /* Obsidian Base Colors */
+  --color-red: var(--aster-red);
+  --color-red-rgb: var(--aster-red-rgb);
+  --color-orange: var(--aster-orange);
+  --color-orange-rgb: var(--aster-orange-rgb);
+  --color-yellow: var(--aster-yellow);
+  --color-yellow-rgb: var(--aster-yellow-rgb);
+  --color-green: var(--aster-green);
+  --color-green-rgb: var(--aster-green-rgb);
+  --color-cyan: var(--aster-teal);
+  --color-cyan-rgb: var(--aster-teal-rgb);
+  --color-blue: var(--aster-blue);
+  --color-blue-rgb: var(--aster-blue-rgb);
+  --color-purple: var(--aster-purple);
+  --color-purple-rgb: var(--aster-purple-rgb);
+  --color-pink: var(--aster-pink);
+  --color-pink-rgb: var(--aster-pink-rgb);
 
   --color-base-00: #ffffff;
   --color-base-05: #fbfbfa;
@@ -262,17 +370,17 @@ body.aster-body-sans {
   --color-base-70: #52504a;
   --color-base-100: #37352f;
 
-  /* Surfaces */
+  /* Workspace Surfaces */
   --background-primary: var(--aster-bg);
   --background-primary-alt: var(--aster-pale);
-  --background-secondary: var(--aster-pale);
-  --background-secondary-alt: var(--aster-soft);
-  --titlebar-background: var(--aster-pale);
-  --titlebar-background-focused: var(--aster-pale);
-  --ribbon-background: var(--aster-pale);
-  --ribbon-background-collapsed: var(--aster-pale);
+  --background-secondary: var(--aster-bg);
+  --background-secondary-alt: var(--aster-frame);
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
   --status-bar-background: var(--aster-pale);
-  --tab-container-background: var(--aster-pale);
+  --tab-container-background: transparent;
   --tab-background-active: var(--aster-bg);
   --modal-background: var(--aster-bg);
   --prompt-background: var(--aster-bg);
@@ -284,13 +392,13 @@ body.aster-body-sans {
   --background-modifier-border-hover: var(--aster-edge);
   --background-modifier-border-focus: var(--aster-hot);
   --background-modifier-form-field: var(--aster-bg);
-  --background-modifier-cover: rgba(31, 29, 26, 0.32);
+  --background-modifier-cover: rgba(31, 29, 26, 0.3);
   --background-modifier-box-shadow: rgba(31, 29, 26, 0.1);
-  --background-modifier-success: var(--aster-okbg);
-  --background-modifier-error: var(--aster-nobg);
+  --background-modifier-success: var(--aster-green-bg);
+  --background-modifier-error: var(--aster-red-bg);
   --background-modifier-error-hover: #f4dad7;
   --background-modifier-message: #37352f;
-  --divider-color: var(--aster-rule);
+  --divider-color: transparent;
   --divider-color-hover: var(--aster-ring);
 
   /* Interactive & Accents */
@@ -307,9 +415,9 @@ body.aster-body-sans {
   --text-faint: var(--aster-faint);
   --text-accent: var(--aster-tabink);
   --text-accent-hover: var(--aster-hot);
-  --text-error: var(--aster-bad);
+  --text-error: var(--aster-red);
   --text-warning: var(--aster-orange);
-  --text-success: var(--aster-good);
+  --text-success: var(--aster-green);
   --text-selection: rgba(230, 179, 192, 0.42);
   --text-highlight-bg: var(--aster-pick);
   --text-highlight-bg-rgb: 247, 228, 233;
@@ -333,23 +441,24 @@ body.aster-body-sans {
   --tab-text-color-focused-active: var(--aster-tabink);
   --tab-text-color-focused-active-current: var(--aster-tabink);
 
-  /* Content elements */
-  --inline-title-color: var(--aster-ink);
-  --h1-color: var(--aster-ink);
-  --h2-color: var(--aster-ink);
-  --h3-color: var(--aster-ink);
-  --h4-color: var(--aster-ink);
-  --h5-color: var(--aster-dim);
-  --h6-color: var(--aster-dim);
-  --bold-color: var(--aster-ink);
-  --italic-color: var(--aster-ink);
+  /* Content */
+  --inline-title-color: var(--aster-foam);
+  --h1-color: var(--aster-love);
+  --h2-color: var(--aster-rose);
+  --h3-color: var(--aster-gold);
+  --h4-color: var(--aster-pine);
+  --h5-color: var(--aster-iris);
+  --h6-color: var(--aster-sage);
+  --bold-color: var(--aster-love);
+  --italic-color: var(--aster-foam);
   --link-color: var(--aster-tabink);
   --link-color-hover: var(--aster-hot);
-  --link-external-color: var(--aster-blue);
-  --link-external-color-hover: var(--aster-teal);
+  --link-external-color: var(--aster-pine);
+  --link-external-color-hover: var(--aster-foam);
   --link-unresolved-color: var(--aster-dim);
   --link-unresolved-opacity: 0.72;
-  --link-unresolved-decoration-color: var(--aster-ring);
+  --link-pill-bg: rgba(204, 123, 145, 0.13);
+  --link-pill-hover: rgba(204, 123, 145, 0.26);
 
   --tag-color: var(--aster-tabink);
   --tag-color-hover: var(--aster-tabink);
@@ -362,33 +471,34 @@ body.aster-body-sans {
   --code-background: var(--aster-pale);
   --code-normal: var(--aster-ink);
   --code-comment: var(--aster-dim);
-  --code-function: var(--aster-blue);
+  --code-function: var(--aster-pine);
   --code-important: var(--aster-orange);
-  --code-keyword: var(--aster-pink);
+  --code-keyword: var(--aster-love);
   --code-operator: var(--aster-dim);
-  --code-property: var(--aster-teal);
+  --code-property: var(--aster-foam);
   --code-punctuation: var(--aster-dim);
-  --code-string: var(--aster-green);
-  --code-tag: var(--aster-purple);
-  --code-value: var(--aster-orange);
+  --code-string: var(--aster-gold);
+  --code-tag: var(--aster-iris);
+  --code-value: var(--aster-iris);
 
   --blockquote-background-color: var(--aster-tint);
-  --blockquote-border-color: var(--aster-btn);
+  --blockquote-border-color: var(--aster-gold);
   --blockquote-color: var(--aster-ink);
   --hr-color: var(--aster-edge);
 
   --checkbox-color: var(--aster-btn);
   --checkbox-color-hover: var(--aster-ring);
-  --checkbox-border-color: var(--aster-dim);
-  --checkbox-border-color-hover: var(--aster-hot);
+  --checkbox-border-color: var(--aster-rose);
+  --checkbox-border-color-hover: var(--aster-love);
   --checkbox-marker-color: var(--aster-on);
   --checklist-done-color: var(--aster-dim);
 
   --table-background: var(--aster-bg);
-  --table-header-background: var(--aster-pale);
-  --table-header-background-hover: var(--aster-soft);
+  --table-header-background: var(--aster-pick);
+  --table-header-background-hover: var(--aster-tab);
+  --table-header-color: var(--aster-tabink);
   --table-row-even-background: var(--aster-bg);
-  --table-row-odd-background: rgba(247, 247, 245, 0.55);
+  --table-row-odd-background: rgba(247, 247, 245, 0.65);
   --table-row-background-hover: var(--aster-tint);
   --table-border-color: var(--aster-rule);
   --table-header-border-color: var(--aster-rule);
@@ -401,55 +511,112 @@ body.aster-body-sans {
   --graph-node: #6f6e69;
   --graph-node-unresolved: #b8b6b0;
   --graph-node-focused: #cc7b91;
-  --graph-node-tag: #337ea9;
-  --graph-node-attachment: #2f8f8a;
+  --graph-node-tag: #5d87a4;
+  --graph-node-attachment: #458a85;
 
   --shadow-s: 0 1px 3px rgba(31, 29, 26, 0.06);
   --shadow-l: 0 8px 28px rgba(31, 29, 26, 0.14);
 }
 
 /* --------------------------------------------------------------------------
-   DARK MODE — Warm charcoal (#191919 / #202020 / #e6e5e2)
+   DARK MODE — Warm Soft Charcoal (#1c1c1b cards on #131312 frame)
    -------------------------------------------------------------------------- */
 
 .theme-dark {
   color-scheme: dark;
 
-  /* Orbit / Comet core tokens */
-  --aster-bg: #191919;
+  --aster-frame: #131312;
+  --aster-bg: #1c1c1b;
+  --aster-pale: #222221;
+  --aster-soft: #2c2c2b;
+  --aster-dayband: #30302e;
+  --aster-rule: #343433;
+  --aster-edge: #4a4a48;
   --aster-ink: #e6e5e2;
   --aster-dim: #a3a29d;
   --aster-faint: #73726e;
-  --aster-soft: #2c2c2b;
-  --aster-pale: #202020;
-  --aster-rule: #343433;
-  --aster-edge: #4a4a48;
+
   --aster-pick: #4d323b;
   --aster-ring: #b27687;
   --aster-tint: #33242a;
   --aster-tab: #452c35;
   --aster-tabink: #f0bccb;
-  --aster-good: #6fb08d;
-  --aster-bad: #e0807a;
-  --aster-day: #38311f;
-  --aster-okbg: #24382d;
-  --aster-nobg: #432a28;
-  --aster-grey: #454543;
 
-  /* Planet / category semantic hues */
+  /* Harmonious Underwater x Aster Dark Accents */
+  --aster-love: #e6b3c0;
+  --aster-love-rgb: 230, 179, 192;
+  --aster-rose: #db9cad;
+  --aster-rose-rgb: 219, 156, 173;
+  --aster-gold: #dfb97c;
+  --aster-gold-rgb: 223, 185, 124;
+  --aster-sun: #ffd859;
+  --aster-sun-rgb: 255, 216, 89;
+  --aster-pine: #8fb4cf;
+  --aster-pine-rgb: 143, 180, 207;
+  --aster-foam: #86c2bc;
+  --aster-foam-rgb: 134, 194, 188;
+  --aster-iris: #bdaae2;
+  --aster-iris-rgb: 189, 170, 226;
+  --aster-sage: #7fb596;
+  --aster-sage-rgb: 127, 181, 150;
+
+  /* Planet Hues */
   --aster-red: #dc8a85;
+  --aster-red-rgb: 220, 138, 133;
   --aster-orange: #dfa06a;
+  --aster-orange-rgb: 223, 160, 106;
   --aster-yellow: #d9ac58;
+  --aster-yellow-rgb: 217, 172, 88;
   --aster-green: #7fb596;
+  --aster-green-rgb: 127, 181, 150;
   --aster-teal: #76b8b2;
+  --aster-teal-rgb: 118, 184, 178;
   --aster-blue: #7db1d3;
+  --aster-blue-rgb: 125, 177, 211;
   --aster-purple: #b79ad2;
+  --aster-purple-rgb: 183, 154, 210;
   --aster-pink: #e093ad;
+  --aster-pink-rgb: 224, 147, 173;
   --aster-slate: #9badbe;
-  --aster-brown: #c3a08b;
+  --aster-slate-rgb: 155, 173, 190;
   --aster-steel: #a4b4d6;
+  --aster-steel-rgb: 164, 180, 214;
+  --aster-brown: #c3a08b;
+  --aster-brown-rgb: 195, 160, 139;
+  --aster-gray: #a3a19b;
+  --aster-gray-rgb: 163, 161, 155;
 
-  /* Exact 10 Notion subject colors (dark mode) */
+  /* Soft Pastel Dark Surfaces */
+  --aster-pink-bg: #33242a;
+  --aster-blue-bg: #1d2b35;
+  --aster-steel-bg: #222833;
+  --aster-teal-bg: #1c2d2c;
+  --aster-green-bg: #24382d;
+  --aster-yellow-bg: #38311f;
+  --aster-sun-bg: #3b3316;
+  --aster-orange-bg: #3a291c;
+  --aster-red-bg: #3b2627;
+  --aster-purple-bg: #2c2738;
+  --aster-brown-bg: #2e2722;
+  --aster-slate-bg: #25282c;
+  --aster-gray-bg: #2c2c2b;
+
+  /* Halo Header Pills (Dark — lifted luminance + subtle ring border) */
+  --aster-halo2-bg: #4d2e3a; --aster-halo2-bd: #7d4a5d; --aster-halo2-ink: #f5c2d1;
+  --aster-halo3-bg: #4a3c1f; --aster-halo3-bd: #7a6333; --aster-halo3-ink: #f0cc8b;
+  --aster-halo4-bg: #243b4d; --aster-halo4-bd: #3f6685; --aster-halo4-ink: #9ecae6;
+  --aster-halo5-bg: #392e52; --aster-halo5-bd: #5f4d87; --aster-halo5-ink: #d2c1f2;
+
+  /* Highlight color options (Dark) */
+  --aster-hl-rose: #4d323b;
+  --aster-hl-yellow: #4d401b;
+  --aster-hl-peach: #4d331f;
+  --aster-hl-green: #254030;
+  --aster-hl-teal: #1d3c3a;
+  --aster-hl-blue: #1f394c;
+  --aster-hl-purple: #392e54;
+
+  /* Notion 10 Subject Colors */
   --aster-notion-pink: #e08bb6;
   --aster-notion-blue: #7db1d3;
   --aster-notion-green: #7fb596;
@@ -461,28 +628,28 @@ body.aster-body-sans {
   --aster-notion-gray: #a3a19b;
   --aster-notion-lightgray: #7c7a75;
 
-  /* Obsidian base color tokens */
-  --color-red: #dc8a85;
-  --color-red-rgb: 220, 138, 133;
-  --color-orange: #dfa06a;
-  --color-orange-rgb: 223, 160, 106;
-  --color-yellow: #d9ac58;
-  --color-yellow-rgb: 217, 172, 88;
-  --color-green: #7fb596;
-  --color-green-rgb: 127, 181, 150;
-  --color-cyan: #76b8b2;
-  --color-cyan-rgb: 118, 184, 178;
-  --color-blue: #7db1d3;
-  --color-blue-rgb: 125, 177, 211;
-  --color-purple: #b79ad2;
-  --color-purple-rgb: 183, 154, 210;
-  --color-pink: #e093ad;
-  --color-pink-rgb: 224, 147, 173;
+  /* Obsidian Base Colors */
+  --color-red: var(--aster-red);
+  --color-red-rgb: var(--aster-red-rgb);
+  --color-orange: var(--aster-orange);
+  --color-orange-rgb: var(--aster-orange-rgb);
+  --color-yellow: var(--aster-yellow);
+  --color-yellow-rgb: var(--aster-yellow-rgb);
+  --color-green: var(--aster-green);
+  --color-green-rgb: var(--aster-green-rgb);
+  --color-cyan: var(--aster-teal);
+  --color-cyan-rgb: var(--aster-teal-rgb);
+  --color-blue: var(--aster-blue);
+  --color-blue-rgb: var(--aster-blue-rgb);
+  --color-purple: var(--aster-purple);
+  --color-purple-rgb: var(--aster-purple-rgb);
+  --color-pink: var(--aster-pink);
+  --color-pink-rgb: var(--aster-pink-rgb);
 
-  --color-base-00: #141414;
+  --color-base-00: #131312;
   --color-base-05: #191919;
-  --color-base-10: #202020;
-  --color-base-20: #262625;
+  --color-base-10: #1c1c1b;
+  --color-base-20: #222221;
   --color-base-25: #2c2c2b;
   --color-base-30: #343433;
   --color-base-35: #3f3f3d;
@@ -492,17 +659,17 @@ body.aster-body-sans {
   --color-base-70: #c8c7c2;
   --color-base-100: #e6e5e2;
 
-  /* Surfaces */
+  /* Workspace Surfaces */
   --background-primary: var(--aster-bg);
   --background-primary-alt: var(--aster-pale);
-  --background-secondary: var(--aster-pale);
-  --background-secondary-alt: var(--aster-soft);
-  --titlebar-background: var(--aster-pale);
-  --titlebar-background-focused: var(--aster-pale);
-  --ribbon-background: var(--aster-pale);
-  --ribbon-background-collapsed: var(--aster-pale);
+  --background-secondary: var(--aster-bg);
+  --background-secondary-alt: var(--aster-frame);
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
   --status-bar-background: var(--aster-pale);
-  --tab-container-background: var(--aster-pale);
+  --tab-container-background: transparent;
   --tab-background-active: var(--aster-bg);
   --modal-background: var(--aster-bg);
   --prompt-background: var(--aster-bg);
@@ -516,11 +683,11 @@ body.aster-body-sans {
   --background-modifier-form-field: var(--aster-bg);
   --background-modifier-cover: rgba(0, 0, 0, 0.55);
   --background-modifier-box-shadow: rgba(0, 0, 0, 0.45);
-  --background-modifier-success: var(--aster-okbg);
-  --background-modifier-error: var(--aster-nobg);
+  --background-modifier-success: var(--aster-green-bg);
+  --background-modifier-error: var(--aster-red-bg);
   --background-modifier-error-hover: #523330;
   --background-modifier-message: #e6e5e2;
-  --divider-color: var(--aster-rule);
+  --divider-color: transparent;
   --divider-color-hover: var(--aster-ring);
 
   /* Interactive & Accents */
@@ -537,9 +704,9 @@ body.aster-body-sans {
   --text-faint: var(--aster-faint);
   --text-accent: var(--aster-tabink);
   --text-accent-hover: var(--aster-btn);
-  --text-error: var(--aster-bad);
+  --text-error: var(--aster-red);
   --text-warning: var(--aster-orange);
-  --text-success: var(--aster-good);
+  --text-success: var(--aster-green);
   --text-selection: rgba(204, 123, 145, 0.34);
   --text-highlight-bg: var(--aster-pick);
   --text-highlight-bg-rgb: 77, 50, 59;
@@ -563,23 +730,24 @@ body.aster-body-sans {
   --tab-text-color-focused-active: var(--aster-tabink);
   --tab-text-color-focused-active-current: var(--aster-tabink);
 
-  /* Content elements */
-  --inline-title-color: var(--aster-ink);
-  --h1-color: var(--aster-ink);
-  --h2-color: var(--aster-ink);
-  --h3-color: var(--aster-ink);
-  --h4-color: var(--aster-ink);
-  --h5-color: var(--aster-dim);
-  --h6-color: var(--aster-dim);
-  --bold-color: var(--aster-ink);
-  --italic-color: var(--aster-ink);
+  /* Content */
+  --inline-title-color: var(--aster-foam);
+  --h1-color: var(--aster-love);
+  --h2-color: var(--aster-rose);
+  --h3-color: var(--aster-gold);
+  --h4-color: var(--aster-pine);
+  --h5-color: var(--aster-iris);
+  --h6-color: var(--aster-sage);
+  --bold-color: var(--aster-love);
+  --italic-color: var(--aster-foam);
   --link-color: var(--aster-tabink);
   --link-color-hover: var(--aster-btn);
-  --link-external-color: var(--aster-blue);
-  --link-external-color-hover: var(--aster-teal);
+  --link-external-color: var(--aster-pine);
+  --link-external-color-hover: var(--aster-foam);
   --link-unresolved-color: var(--aster-dim);
   --link-unresolved-opacity: 0.72;
-  --link-unresolved-decoration-color: var(--aster-ring);
+  --link-pill-bg: rgba(230, 179, 192, 0.14);
+  --link-pill-hover: rgba(230, 179, 192, 0.28);
 
   --tag-color: var(--aster-tabink);
   --tag-color-hover: var(--aster-tabink);
@@ -592,33 +760,34 @@ body.aster-body-sans {
   --code-background: var(--aster-pale);
   --code-normal: var(--aster-ink);
   --code-comment: var(--aster-dim);
-  --code-function: var(--aster-blue);
+  --code-function: var(--aster-pine);
   --code-important: var(--aster-orange);
-  --code-keyword: var(--aster-pink);
+  --code-keyword: var(--aster-love);
   --code-operator: var(--aster-dim);
-  --code-property: var(--aster-teal);
+  --code-property: var(--aster-foam);
   --code-punctuation: var(--aster-dim);
-  --code-string: var(--aster-green);
-  --code-tag: var(--aster-purple);
-  --code-value: var(--aster-orange);
+  --code-string: var(--aster-gold);
+  --code-tag: var(--aster-iris);
+  --code-value: var(--aster-iris);
 
   --blockquote-background-color: var(--aster-tint);
-  --blockquote-border-color: var(--aster-ring);
+  --blockquote-border-color: var(--aster-gold);
   --blockquote-color: var(--aster-ink);
   --hr-color: var(--aster-edge);
 
   --checkbox-color: var(--aster-btn);
   --checkbox-color-hover: #f0bccb;
-  --checkbox-border-color: var(--aster-dim);
-  --checkbox-border-color-hover: var(--aster-btn);
+  --checkbox-border-color: var(--aster-rose);
+  --checkbox-border-color-hover: var(--aster-love);
   --checkbox-marker-color: var(--aster-on);
   --checklist-done-color: var(--aster-dim);
 
   --table-background: var(--aster-bg);
-  --table-header-background: var(--aster-pale);
-  --table-header-background-hover: var(--aster-soft);
+  --table-header-background: var(--aster-tab);
+  --table-header-background-hover: var(--aster-pick);
+  --table-header-color: var(--aster-tabink);
   --table-row-even-background: var(--aster-bg);
-  --table-row-odd-background: rgba(44, 44, 43, 0.35);
+  --table-row-odd-background: rgba(44, 44, 43, 0.4);
   --table-row-background-hover: var(--aster-tint);
   --table-border-color: var(--aster-rule);
   --table-header-border-color: var(--aster-rule);
@@ -631,25 +800,63 @@ body.aster-body-sans {
   --graph-node: #a3a29d;
   --graph-node-unresolved: #5c5b58;
   --graph-node-focused: #e6b3c0;
-  --graph-node-tag: #7db1d3;
-  --graph-node-attachment: #76b8b2;
+  --graph-node-tag: #8fb4cf;
+  --graph-node-attachment: #86c2bc;
 
   --shadow-s: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow-l: 0 10px 32px rgba(0, 0, 0, 0.55);
 }
 
-/* Optional Planet-colored Headings (Style Settings) */
-body.aster-colorful-headings {
-  --h1-color: var(--aster-tabink);
-  --h2-color: var(--aster-blue);
-  --h3-color: var(--aster-teal);
-  --h4-color: var(--aster-purple);
-  --h5-color: var(--aster-orange);
+/* Gleam Color Feel Accent Override (Style Settings) */
+.theme-light.aster-gleam {
+  --aster-love: #d4507a;
+  --aster-love-rgb: 212, 80, 122;
+  --aster-rose: #e06d94;
+  --aster-rose-rgb: 224, 109, 148;
+  --aster-gold: #e0932b;
+  --aster-gold-rgb: 224, 147, 43;
+  --aster-pine: #2e8bc0;
+  --aster-pine-rgb: 46, 139, 192;
+  --aster-foam: #269e94;
+  --aster-foam-rgb: 38, 158, 148;
+  --aster-iris: #8f62d4;
+  --aster-iris-rgb: 143, 98, 212;
+  --aster-sage: #2e9968;
+  --aster-sage-rgb: 46, 153, 104;
+  --aster-tabink: #b83b68;
+}
+
+.theme-dark.aster-gleam {
+  --aster-love: #ff9eb8;
+  --aster-love-rgb: 255, 158, 184;
+  --aster-rose: #f58eb2;
+  --aster-rose-rgb: 245, 142, 178;
+  --aster-gold: #f6c46a;
+  --aster-gold-rgb: 246, 196, 106;
+  --aster-pine: #6ec4f2;
+  --aster-pine-rgb: 110, 196, 242;
+  --aster-foam: #66d9ce;
+  --aster-foam-rgb: 102, 217, 206;
+  --aster-iris: #c9a6ff;
+  --aster-iris-rgb: 201, 166, 255;
+  --aster-sage: #7adca8;
+  --aster-sage-rgb: 122, 220, 168;
+  --aster-tabink: #ffb3c9;
+}
+
+/* Still Color Feel (Quiet monochrome Orbit & Comet ink) */
+body.aster-still {
+  --inline-title-color: var(--aster-ink);
+  --h1-color: var(--aster-ink);
+  --h2-color: var(--aster-ink);
+  --h3-color: var(--aster-ink);
+  --h4-color: var(--aster-ink);
+  --h5-color: var(--aster-dim);
   --h6-color: var(--aster-dim);
 }
 
 /* ==========================================================================
-   2. WORKSPACE CHROME — Comet Desktop & Orbit Clean Flat Architecture
+   2. WORKSPACE CHROME — Underwater Floating Rounded Cards Layout
    ========================================================================== */
 
 body {
@@ -657,58 +864,75 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Left Ribbon — matches Orbit's calm desktop rail */
-.workspace-ribbon.mod-left {
-  background-color: var(--aster-pale);
-  border-right: 1px solid var(--aster-rule);
-  padding-top: 8px;
+body:not(.aster-flat-layout) .workspace,
+body:not(.aster-flat-layout) .workspace-tabs,
+body:not(.aster-flat-layout) .horizontal-main-container,
+body:not(.aster-flat-layout) .workspace-ribbon {
+  background-color: var(--aster-frame);
 }
 
+body:not(.aster-flat-layout) .workspace-tab-container {
+  background-color: var(--aster-bg);
+  margin: 6px 12px 12px 0;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+body:not(.aster-flat-layout) .mod-left-split .workspace-tab-container,
+body:not(.aster-flat-layout) .mod-right-split .workspace-tab-container {
+  margin-bottom: 0;
+}
+
+body:not(.aster-flat-layout):not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+  background-color: var(--aster-bg);
+  border-radius: 10px;
+  margin: 10px 12px 12px 0;
+  border: 0;
+  padding: 6px 10px;
+}
+
+body.is-mobile:not(.aster-flat-layout) .workspace-tab-container {
+  margin: 8px;
+  border-radius: 14px;
+}
+
+/* Flat workspace toggle */
+body.aster-flat-layout {
+  --divider-width: 1px;
+  --divider-color: var(--aster-rule);
+  --background-secondary: var(--aster-pale);
+  --ribbon-background: var(--aster-pale);
+  --tab-container-background: var(--aster-pale);
+}
+
+/* Left Ribbon */
 .workspace-ribbon .side-dock-ribbon-action {
   color: var(--aster-dim);
   border-radius: 8px;
   padding: 7px;
-  margin: 2px 5px;
+  margin: 2px 4px;
   transition: background-color 120ms ease, color 120ms ease;
 }
 
 .workspace-ribbon .side-dock-ribbon-action:hover {
-  background-color: var(--aster-soft);
+  background-color: var(--aster-bg);
   color: var(--aster-ink);
 }
 
 .workspace-ribbon .side-dock-ribbon-action.is-active {
-  background-color: var(--aster-tab);
+  background-color: var(--aster-bg);
   color: var(--aster-tabink);
 }
 
-/* Sidebars — Comet's --pale panel with hairline --rule divider */
-.workspace-split.mod-left-split,
-.workspace-split.mod-right-split {
-  background-color: var(--aster-pale);
-}
-
-.workspace-sidedock-vault-profile {
-  border-top: 1px solid var(--aster-rule);
-  background-color: var(--aster-pale);
-  padding: 8px 10px;
-}
-
-/* Sidebar Tab Headers (Files, Search, Outline, etc.) */
+/* Floating Pill Tabs */
 .workspace-tab-header-container {
-  background-color: var(--aster-pale);
-  border-bottom: 1px solid var(--aster-rule);
+  background-color: transparent;
   padding-inline: 6px;
 }
 
-.workspace-tabs.mod-top .workspace-tab-header-container {
-  border-bottom: 1px solid var(--aster-rule);
-}
-
-/* Main Editor Tabs — clean rounded pill tabs with rose active indicator */
 .workspace-split.mod-root .workspace-tab-header {
-  border-radius: 8px 8px 0 0;
-  margin: 4px 2px 0;
+  border-radius: 9px;
+  margin: 4px 2px 2px;
   padding: 0 2px;
   transition: background-color 120ms ease, color 120ms ease;
 }
@@ -720,7 +944,7 @@ body {
 
 .workspace-split.mod-root .workspace-tab-header-inner {
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: 9px;
 }
 
 .workspace-split.mod-root .workspace-tab-header:hover .workspace-tab-header-inner {
@@ -729,11 +953,6 @@ body {
 
 .workspace-split.mod-root .workspace-tab-header.is-active {
   background-color: var(--aster-bg);
-  box-shadow: inset 0 2.5px 0 0 var(--aster-hot), 0 0 0 1px var(--aster-rule);
-}
-
-.workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
-  background-color: transparent;
 }
 
 .workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
@@ -741,10 +960,9 @@ body {
   font-weight: 600;
 }
 
-/* Sidebar icon tabs (Comet pill highlight on active tab) */
 .mod-left-split .workspace-tab-header.is-active,
 .mod-right-split .workspace-tab-header.is-active {
-  background-color: var(--aster-tab);
+  background-color: var(--aster-bg);
   color: var(--aster-tabink);
   border-radius: 8px;
 }
@@ -754,10 +972,17 @@ body {
   color: var(--aster-tabink);
 }
 
-/* View Header (Breadcrumb bar) */
+/* Explorer Header Pill & Dashed Breadcrumb Bar (Underwater signatures) */
+.nav-buttons-container {
+  background-color: var(--aster-tint);
+  border-radius: 8px;
+  margin: 8px 10px 4px;
+  padding: 2px 6px;
+}
+
 .view-header {
   background-color: var(--aster-bg);
-  border-bottom: 1px solid var(--aster-rule);
+  border-bottom: 1px dashed var(--aster-rule);
   padding-inline: 14px;
 }
 
@@ -773,9 +998,9 @@ body {
   font-size: var(--font-ui-medium);
 }
 
-/* File Explorer & Outline — Comet Sidebar Nav Style */
+/* File Explorer & Outline */
 .nav-files-container {
-  padding: 8px 8px 16px;
+  padding: 6px 8px 14px;
 }
 
 .nav-file-title,
@@ -818,16 +1043,17 @@ body.aster-compact-sidebar .tree-item-self {
   margin-bottom: 1px;
 }
 
-/* Status Bar */
+/* Floating Bottom-Right Status Pill */
 .status-bar {
   background-color: var(--aster-pale);
-  border-top: 1px solid var(--aster-rule);
-  border-left: 1px solid var(--aster-rule);
-  border-top-left-radius: 10px;
+  border: 1px solid var(--aster-rule);
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  margin-bottom: 8px;
   color: var(--aster-dim);
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
-  padding: 4px 12px;
+  padding: 3px 12px;
 }
 
 .status-bar-item:hover {
@@ -836,7 +1062,7 @@ body.aster-compact-sidebar .tree-item-self {
   border-radius: 6px;
 }
 
-/* Toast / Notice — matches Orbit & Comet toast pill */
+/* Notice / Toast */
 .notice {
   background-color: var(--background-modifier-message);
   color: var(--text-on-accent-inverted);
@@ -848,7 +1074,7 @@ body.aster-compact-sidebar .tree-item-self {
 }
 
 /* ==========================================================================
-   3. EMPTY TAB WATERMARK — Orbit Smiling Star & Dotted Ring
+   3. EMPTY TAB EMBLEM — Aster Four-Point Sparkle (Option 2)
    ========================================================================== */
 
 .empty-state-container {
@@ -858,13 +1084,13 @@ body.aster-compact-sidebar .tree-item-self {
 .empty-state-container::before {
   content: "";
   display: block;
-  width: 116px;
-  height: 116px;
+  width: 118px;
+  height: 118px;
   margin: 0 auto 10px;
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  opacity: 0.95;
+  opacity: 0.96;
 }
 
 body.aster-hide-star .empty-state-container::before {
@@ -897,100 +1123,211 @@ body.aster-hide-star .empty-state-container::before {
 }
 
 /* ==========================================================================
-   4. EDITOR & READING VIEW — Study Note Aesthetics
+   4. HEADINGS & EDITOR FORMATTING
    ========================================================================== */
 
 body.aster-dot-canvas .markdown-source-view.mod-cm6 .cm-scroller,
 body.aster-dot-canvas .markdown-reading-view .markdown-preview-view {
-  background-image: radial-gradient(var(--aster-rule) 1.1px, transparent 1.1px);
+  background-image: radial-gradient(var(--aster-rule) 1.15px, transparent 1.15px);
   background-size: 24px 24px;
 }
 
-/* Inline Title */
+/* Inline Title (centered by default like Underwater) */
+body:not(.aster-left-title) .inline-title {
+  text-align: center;
+}
+
 .inline-title {
   letter-spacing: -0.02em;
-  padding-bottom: 0.35em;
-  border-bottom: 1px solid var(--aster-rule);
 }
 
-/* Headings */
+/* H1 Underlined (all presets) */
 .markdown-rendered h1,
-.cm-header-1 {
+.HyperMD-header.HyperMD-header-1 {
   letter-spacing: -0.02em;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--h1-color);
 }
 
-.markdown-rendered h2,
-.cm-header-2 {
-  letter-spacing: -0.015em;
+body.aster-still .markdown-rendered h1,
+body.aster-still .HyperMD-header.HyperMD-header-1 {
+  border-bottom: 1.5px solid var(--aster-rule);
 }
 
-.markdown-rendered h1 {
-  margin-top: 1.6em;
-  margin-bottom: 0.55em;
+/* Default Color Feel — Halo (H1 underlined, H2-H5 crisp borderless pastel halo pills, H6 plain sage green) */
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h2,
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .HyperMD-header.HyperMD-header-2 .cm-header-2 {
+  background-color: var(--aster-halo2-bg);
+  color: var(--aster-halo2-ink);
+  padding: 2px 11px;
+  border-radius: 8px;
 }
 
-.markdown-rendered h2 {
-  margin-top: 1.45em;
-  margin-bottom: 0.5em;
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h2 {
+  display: inline-block;
 }
 
-.markdown-rendered h3,
-.markdown-rendered h4 {
-  margin-top: 1.2em;
-  margin-bottom: 0.4em;
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h3,
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .HyperMD-header.HyperMD-header-3 .cm-header-3 {
+  background-color: var(--aster-halo3-bg);
+  color: var(--aster-halo3-ink);
+  padding: 2px 10px;
+  border-radius: 8px;
 }
 
-/* Comet Key-Term Highlights (==term==) */
-.markdown-rendered mark,
-.cm-s-obsidian span.cm-highlight {
-  background-color: var(--aster-pick);
-  color: var(--aster-ink);
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-weight: 600;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h3 {
+  display: inline-block;
 }
 
-/* Strikethrough & Bold */
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h4,
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .HyperMD-header.HyperMD-header-4 .cm-header-4 {
+  background-color: var(--aster-halo4-bg);
+  color: var(--aster-halo4-ink);
+  padding: 2px 9px;
+  border-radius: 7px;
+}
+
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h4 {
+  display: inline-block;
+}
+
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h5,
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .HyperMD-header.HyperMD-header-5 .cm-header-5 {
+  background-color: var(--aster-halo5-bg);
+  color: var(--aster-halo5-ink);
+  padding: 2px 9px;
+  border-radius: 7px;
+}
+
+body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h5 {
+  display: inline-block;
+}
+
+/* Mist & Gleam Color Feels — Sage Pill H6 */
+body:is(.aster-mist, .aster-gleam) .markdown-rendered h6 {
+  display: inline-block;
+  color: var(--aster-sage);
+  background-color: var(--aster-green-bg);
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.82em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Bold, Italic, Bold+Italic (Underwater expressiveness in Aster tones) */
 strong,
 .cm-strong {
+  color: var(--bold-color);
   font-weight: 700;
+}
+
+em,
+.cm-em {
+  color: var(--italic-color);
+}
+
+strong em,
+em strong,
+.cm-strong.cm-em {
+  color: var(--aster-iris);
+}
+
+/* Solid 2px Rose Underline & Honey-Gold 2px Strikethrough */
+u {
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--aster-rose);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  text-decoration-skip-ink: auto;
 }
 
 del,
 .cm-strikethrough {
   color: var(--aster-dim);
+  text-decoration-color: var(--aster-gold);
+  text-decoration-thickness: 2px;
 }
 
-/* Comet Bullet Markers & List Rhythm */
+/* Organic Rounded Pastel Key-Term Highlights (==term==) */
+body.aster-hl-rose   { --text-highlight-bg: var(--aster-hl-rose); }
+body.aster-hl-yellow { --text-highlight-bg: var(--aster-hl-yellow); }
+body.aster-hl-peach  { --text-highlight-bg: var(--aster-hl-peach); }
+body.aster-hl-green  { --text-highlight-bg: var(--aster-hl-green); }
+body.aster-hl-teal   { --text-highlight-bg: var(--aster-hl-teal); }
+body.aster-hl-blue   { --text-highlight-bg: var(--aster-hl-blue); }
+body.aster-hl-purple { --text-highlight-bg: var(--aster-hl-purple); }
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  background-color: var(--text-highlight-bg);
+  color: var(--aster-ink);
+  border-radius: 10px 5px;
+  padding: 1px 6px;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Optional per-highlight inline colors: <mark class="hl-yellow">...</mark> */
+.markdown-rendered mark.hl-rose   { background-color: var(--aster-hl-rose); }
+.markdown-rendered mark.hl-yellow { background-color: var(--aster-hl-yellow); }
+.markdown-rendered mark.hl-peach  { background-color: var(--aster-hl-peach); }
+.markdown-rendered mark.hl-green  { background-color: var(--aster-hl-green); }
+.markdown-rendered mark.hl-teal   { background-color: var(--aster-hl-teal); }
+.markdown-rendered mark.hl-blue   { background-color: var(--aster-hl-blue); }
+.markdown-rendered mark.hl-purple { background-color: var(--aster-hl-purple); }
+
+/* Modern Soft-Pill Internal Links */
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link,
+.markdown-rendered a.internal-link {
+  background-color: var(--link-pill-bg);
+  color: var(--link-color);
+  border-radius: 6px;
+  padding: 1px 6px;
+  text-decoration: none;
+  font-weight: 500;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color 160ms ease;
+}
+
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link:hover,
+.markdown-rendered a.internal-link:hover {
+  background-color: var(--link-pill-hover);
+  color: var(--link-color);
+}
+
+.markdown-rendered a.external-link {
+  color: var(--link-external-color);
+  text-underline-offset: 3px;
+}
+
+/* Rose Bullet Markers */
 .markdown-rendered ul > li::marker,
 .markdown-rendered ol > li::marker {
-  color: var(--aster-hot);
+  color: var(--aster-rose);
   font-weight: 600;
 }
 
 .cm-s-obsidian .cm-formatting-list-ul .list-bullet::after,
 .list-bullet::after {
-  background-color: var(--aster-hot);
+  background-color: var(--aster-rose);
 }
 
 .cm-s-obsidian .cm-formatting-list-ol {
-  color: var(--aster-hot);
+  color: var(--aster-rose);
   font-weight: 600;
 }
 
-.markdown-rendered li {
-  margin-block: 0.22em;
-}
-
-/* Orbit & Comet Checkboxes (- [ ] / - [x]) */
+/* Orbit & Comet Blush Checkboxes */
 input[type="checkbox"].task-list-item-checkbox {
   appearance: none;
   -webkit-appearance: none;
   width: var(--checkbox-size);
   height: var(--checkbox-size);
-  border: 1.7px solid var(--aster-dim);
+  border: 1.7px solid var(--checkbox-border-color);
   border-radius: var(--checkbox-radius);
   background-color: transparent;
   cursor: pointer;
@@ -1000,7 +1337,7 @@ input[type="checkbox"].task-list-item-checkbox {
 }
 
 input[type="checkbox"].task-list-item-checkbox:hover {
-  border-color: var(--aster-hot);
+  border-color: var(--checkbox-border-color-hover);
   background-color: var(--aster-tint);
 }
 
@@ -1015,18 +1352,20 @@ input[type="checkbox"].task-list-item-checkbox:checked::after {
   mask-size: 72%;
 }
 
-/* Comet Dashed Horizontal Divider (---) */
+/* Dashed Horizontal Rule (---) */
 .markdown-rendered hr,
 .markdown-source-view.mod-cm6 .hr hr {
   border: 0;
   border-top: 1.5px dashed var(--aster-edge);
+  width: 92%;
+  margin-inline: auto;
   margin-block: 1.8em;
 }
 
-/* Blockquotes — Orbit's soft rose tint + blush left accent */
+/* Blockquotes */
 .markdown-rendered blockquote {
   background-color: var(--blockquote-background-color);
-  border-inline-start: 3.5px solid var(--blockquote-border-color);
+  border-inline-start: 3px solid var(--blockquote-border-color);
   border-radius: 0 10px 10px 0;
   padding: 10px 16px;
   margin-block: 1em;
@@ -1039,10 +1378,10 @@ input[type="checkbox"].task-list-item-checkbox:checked::after {
 
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote::before {
   border-inline-start-color: var(--blockquote-border-color);
-  border-inline-start-width: 3.5px;
+  border-inline-start-width: 3px;
 }
 
-/* Tags — Soft Orbit Rose Pills */
+/* Tags */
 a.tag,
 .cm-s-obsidian span.cm-hashtag {
   background-color: var(--tag-background);
@@ -1070,20 +1409,8 @@ a.tag:hover {
   border-left: 0;
 }
 
-/* Links */
-.markdown-rendered a.internal-link,
-.cm-hmd-internal-link {
-  color: var(--link-color);
-  text-underline-offset: 3px;
-}
-
-.markdown-rendered a.external-link {
-  color: var(--link-external-color);
-  text-underline-offset: 3px;
-}
-
 /* ==========================================================================
-   5. CALLOUTS — Comet Module & Exam Card Architecture
+   5. CALLOUTS — 32 Custom-Tuned Colors + Minimal 1.75px Orbit & Comet Icons
    ========================================================================== */
 
 .callout {
@@ -1091,13 +1418,9 @@ a.tag:hover {
   border-radius: var(--callout-radius);
   padding: var(--callout-padding);
   margin-block: 1em;
-  background-color: color-mix(in srgb, rgb(var(--callout-color)) 11%, var(--background-primary));
+  background-color: var(--aster-callout-bg, color-mix(in srgb, rgb(var(--callout-color)) 12%, var(--background-primary)));
   box-shadow: inset 4px 0 0 0 rgb(var(--callout-color));
   overflow: hidden;
-}
-
-.theme-dark .callout {
-  background-color: color-mix(in srgb, rgb(var(--callout-color)) 15%, var(--background-primary));
 }
 
 .callout-title {
@@ -1107,9 +1430,86 @@ a.tag:hover {
   color: var(--aster-ink);
 }
 
+.callout-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--aster-icon-size, 17px);
+  height: var(--aster-icon-size, 17px);
+  flex: none;
+}
+
 .callout-icon svg {
   color: rgb(var(--callout-color));
-  stroke-width: 1.9;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: var(--aster-icon-size, 17px);
+  height: var(--aster-icon-size, 17px);
+}
+
+.callout[data-callout="note"] .callout-icon svg,
+.callout[data-callout="abstract"] .callout-icon svg,
+.callout[data-callout="summary"] .callout-icon svg,
+.callout[data-callout="tldr"] .callout-icon svg,
+.callout[data-callout="info"] .callout-icon svg,
+.callout[data-callout="todo"] .callout-icon svg,
+.callout[data-callout="important"] .callout-icon svg,
+.callout[data-callout="tip"] .callout-icon svg,
+.callout[data-callout="hint"] .callout-icon svg,
+.callout[data-callout="success"] .callout-icon svg,
+.callout[data-callout="check"] .callout-icon svg,
+.callout[data-callout="done"] .callout-icon svg,
+.callout[data-callout="question"] .callout-icon svg,
+.callout[data-callout="help"] .callout-icon svg,
+.callout[data-callout="faq"] .callout-icon svg,
+.callout[data-callout="warning"] .callout-icon svg,
+.callout[data-callout="caution"] .callout-icon svg,
+.callout[data-callout="attention"] .callout-icon svg,
+.callout[data-callout="failure"] .callout-icon svg,
+.callout[data-callout="fail"] .callout-icon svg,
+.callout[data-callout="missing"] .callout-icon svg,
+.callout[data-callout="danger"] .callout-icon svg,
+.callout[data-callout="error"] .callout-icon svg,
+.callout[data-callout="bug"] .callout-icon svg,
+.callout[data-callout="example"] .callout-icon svg,
+.callout[data-callout="quote"] .callout-icon svg,
+.callout[data-callout="cite"] .callout-icon svg,
+.callout[data-callout="aster"] .callout-icon svg,
+.callout[data-callout="remember"] .callout-icon svg,
+.callout[data-callout="key"] .callout-icon svg,
+.callout[data-callout="orbit"] .callout-icon svg,
+.callout[data-callout="comet"] .callout-icon svg,
+.callout[data-callout="study"] .callout-icon svg,
+.callout[data-callout="exam"] .callout-icon svg,
+.callout[data-callout="deadline"] .callout-icon svg {
+  display: none;
+}
+
+.callout[data-callout] .callout-icon::before {
+  content: "";
+  display: block;
+  width: var(--aster-icon-size, 17px);
+  height: var(--aster-icon-size, 17px);
+  background-color: rgb(var(--callout-color));
+  -webkit-mask-image: var(--aster-icon);
+  mask-image: var(--aster-icon);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Bigger 19px minimal icons for important, tip/hint, and question/help/faq */
+.callout[data-callout="important"],
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"] {
+  --aster-icon-size: 19px;
 }
 
 .callout-title-inner {
@@ -1121,83 +1521,281 @@ a.tag:hover {
   color: var(--aster-ink);
 }
 
-.callout-content > :first-child {
-  margin-top: 0.45em;
-}
+.callout-content > :first-child { margin-top: 0.45em; }
+.callout-content > :last-child  { margin-bottom: 0; }
 
-.callout-content > :last-child {
-  margin-bottom: 0;
-}
-
-/* Orbit/Comet Planet Hue Callout Mappings */
-.callout[data-callout="note"],
-.callout[data-callout="info"],
-.callout[data-callout="todo"] {
-  --callout-color: var(--color-blue-rgb);
+/* Exact 32 Callout Color & Icon Mappings */
+.callout[data-callout="note"] {
+  --callout-color: var(--aster-steel-rgb);
+  --aster-callout-bg: var(--aster-steel-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.5L16 4.5a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.5 19zM14 6.5l3.5 3.5'/%3E%3C/svg%3E");
 }
 
 .callout[data-callout="abstract"],
-.callout[data-callout="summary"],
-.callout[data-callout="tldr"],
-.callout[data-callout="tip"],
+.callout[data-callout="summary"] {
+  --callout-color: var(--aster-slate-rgb);
+  --aster-callout-bg: var(--aster-slate-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h14v11l-5 5H5zM14 20v-5h5M8.5 8.5h7M8.5 12h4'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="tldr"] {
+  --callout-color: var(--aster-gray-rgb);
+  --aster-callout-bg: var(--aster-gray-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h14v11l-5 5H5zM14 20v-5h5M8.5 8.5h7M8.5 12h4'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="info"] {
+  --callout-color: var(--aster-steel-rgb);
+  --aster-callout-bg: var(--aster-steel-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8v.01'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="todo"] {
+  --callout-color: var(--aster-rose-rgb);
+  --aster-callout-bg: var(--aster-pink-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 12.5l3 3 5-6'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="important"] {
+  --callout-color: var(--aster-sun-rgb);
+  --aster-callout-bg: var(--aster-sun-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 1-3 3-3 6-1-1-2-2-2-3-2 2-5 4-5 7a7 7 0 0 0 7 7z'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="tip"] {
+  --callout-color: var(--aster-gold-rgb);
+  --aster-callout-bg: var(--aster-yellow-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M8 14.5a6 6 0 1 1 8 0c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2z'/%3E%3C/svg%3E");
+}
+
 .callout[data-callout="hint"] {
-  --callout-color: var(--color-cyan-rgb);
+  --callout-color: var(--aster-orange-rgb);
+  --aster-callout-bg: var(--aster-orange-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M8 14.5a6 6 0 1 1 8 0c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2z'/%3E%3C/svg%3E");
 }
 
 .callout[data-callout="success"],
 .callout[data-callout="check"],
 .callout[data-callout="done"] {
-  --callout-color: var(--color-green-rgb);
+  --callout-color: var(--aster-sage-rgb);
+  --aster-callout-bg: var(--aster-green-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"] {
+  --callout-color: var(--aster-iris-rgb);
+  --aster-callout-bg: var(--aster-purple-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.3 1-1.3 2M12 16.8v.01'/%3E%3C/svg%3E");
 }
 
 .callout[data-callout="warning"],
 .callout[data-callout="caution"],
-.callout[data-callout="attention"],
-.callout[data-callout="question"],
-.callout[data-callout="help"],
-.callout[data-callout="faq"] {
-  --callout-color: var(--color-orange-rgb);
+.callout[data-callout="attention"] {
+  --callout-color: var(--aster-gold-rgb);
+  --aster-callout-bg: var(--aster-yellow-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4L3 20h18zM12 10v4.5M12 17.2v.01'/%3E%3C/svg%3E");
 }
 
 .callout[data-callout="failure"],
 .callout[data-callout="fail"],
-.callout[data-callout="missing"],
-.callout[data-callout="danger"],
-.callout[data-callout="error"],
-.callout[data-callout="bug"] {
-  --callout-color: var(--color-red-rgb);
+.callout[data-callout="missing"] {
+  --callout-color: var(--aster-orange-rgb);
+  --aster-callout-bg: var(--aster-orange-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
 }
 
-.callout[data-callout="important"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"] {
+  --callout-color: var(--aster-red-rgb);
+  --aster-callout-bg: var(--aster-red-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 3L5 13.5h6L10 21l8-10.5h-6z'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="bug"] {
+  --callout-color: var(--aster-pink-rgb);
+  --aster-callout-bg: var(--aster-pink-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9h6v6a3 3 0 0 1-6 0zM9 9a3 3 0 0 1 6 0M6 11h3M15 11h3M6 15h3M15 15h3M9 6L7.5 4.5M15 6l1.5-1.5'/%3E%3C/svg%3E");
+}
+
 .callout[data-callout="example"] {
-  --callout-color: var(--color-purple-rgb);
+  --callout-color: var(--aster-slate-rgb);
+  --aster-callout-bg: var(--aster-slate-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l1.5 1.5L8 5M4 13l1.5 1.5L8 12M4 20l1.5 1.5L8 19M12 6.5h8M12 13.5h8M12 20.5h8'/%3E%3C/svg%3E");
 }
 
 .callout[data-callout="quote"],
 .callout[data-callout="cite"] {
-  --callout-color: 133, 131, 125;
+  --callout-color: var(--aster-brown-rgb);
+  --aster-callout-bg: var(--aster-brown-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v12H9l-5 4z'/%3E%3C/svg%3E");
 }
 
-/* Custom Orbit & Comet Study Callouts */
+/* Custom Aster / Orbit / Comet Study Callouts */
 .callout[data-callout="aster"],
-.callout[data-callout="orbit"],
-.callout[data-callout="comet"],
 .callout[data-callout="remember"],
 .callout[data-callout="key"] {
-  --callout-color: var(--color-pink-rgb);
+  --callout-color: var(--aster-love-rgb);
+  --aster-callout-bg: var(--aster-pink-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c1 4.5 2.5 6 9 9-6.5 3-8 4.5-9 9-1-4.5-2.5-6-9-9 6.5-3 8-4.5 9-9z'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="orbit"] {
+  --callout-color: var(--aster-iris-rgb);
+  --aster-callout-bg: var(--aster-purple-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM7.5 9C4 11.5 1.8 14.5 2.6 16c1 1.8 6.2.3 11.5-2.8S23 6.3 22 4.6c-.7-1.2-3.2-.9-6 .4'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="comet"] {
+  --callout-color: var(--aster-pine-rgb);
+  --aster-callout-bg: var(--aster-blue-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h11v15H9zM6 6H4v15h11v-1M14.5 7.5l2.5 3-2.5 3-2.5-3z'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="study"] {
+  --callout-color: var(--aster-foam-rgb);
+  --aster-callout-bg: var(--aster-teal-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h11v15H9zM6 6H4v15h11v-1M14.5 7.5l2.5 3-2.5 3-2.5-3z'/%3E%3C/svg%3E");
 }
 
 .callout[data-callout="exam"],
 .callout[data-callout="deadline"] {
-  --callout-color: var(--color-yellow-rgb);
+  --callout-color: var(--aster-orange-rgb);
+  --aster-callout-bg: var(--aster-orange-bg);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10M7 21h10M8 3v4l4 5 4-5V3M8 21v-4l4-5 4 5v4'/%3E%3C/svg%3E");
 }
 
-.callout[data-callout="study"] {
-  --callout-color: var(--color-blue-rgb);
+/* Custom [!case] Callout — Pink uppercase kicker above rounded pale card + 2-col bottom table boxes */
+.callout[data-callout="case"] {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+  --callout-color: var(--aster-love-rgb);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h18v12H3zM9 8V5h6v3M3 13h18M12 12v2'/%3E%3C/svg%3E");
+  --aster-icon-size: 14px;
 }
+
+.callout[data-callout="case"] .callout-icon svg {
+  display: none;
+}
+
+.callout[data-callout="case"] > .callout-title {
+  padding: 0 2px 7px;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aster-love);
+}
+
+.callout[data-callout="case"] > .callout-title .callout-title-inner {
+  color: var(--aster-love);
+}
+
+.callout[data-callout="case"] > .callout-content {
+  background-color: var(--aster-pale);
+  border: 1px solid var(--aster-rule);
+  border-radius: 13px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.callout[data-callout="case"] > .callout-content > :not(table):not(.table-wrapper) {
+  padding-inline: 18px;
+}
+
+.callout[data-callout="case"] > .callout-content > :first-child:not(table):not(.table-wrapper) {
+  margin-top: 16px;
+}
+
+.callout[data-callout="case"] > .callout-content > :last-child:not(table):not(.table-wrapper) {
+  margin-bottom: 16px;
+}
+
+.callout[data-callout="case"] table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 0;
+  border-top: 1px solid var(--aster-rule);
+  border-radius: 0;
+  margin: 14px 0 0 0;
+}
+
+.callout[data-callout="case"] > .callout-content > table:first-child,
+.callout[data-callout="case"] > .callout-content > .table-wrapper:first-child table {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.callout[data-callout="case"] th {
+  background-color: var(--aster-tint);
+  color: var(--aster-tabink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 7px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--aster-rule);
+  border-right: 1px solid var(--aster-rule);
+}
+
+.callout[data-callout="case"] td {
+  background-color: var(--aster-bg);
+  color: var(--aster-ink);
+  font-size: 0.92em;
+  vertical-align: top;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--aster-rule);
+  border-right: 1px solid var(--aster-rule);
+}
+
+.callout[data-callout="case"] th:last-child,
+.callout[data-callout="case"] td:last-child {
+  border-right: 0;
+}
+
+.callout[data-callout="case"] tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.callout[data-callout="case"] tbody tr:hover td {
+  background-color: var(--aster-bg);
+}
+
+/* Adjustable [!case] column widths via callout metadata (e.g. [!case|30-70], [!case|40-60], [!case|auto]) */
+.callout[data-callout="case"][data-callout-metadata*="auto"] table {
+  table-layout: auto;
+}
+
+.callout[data-callout="case"][data-callout-metadata*="25-75"] th:first-child,
+.callout[data-callout="case"][data-callout-metadata*="25-75"] td:first-child { width: 25%; }
+.callout[data-callout="case"][data-callout-metadata*="30-70"] th:first-child,
+.callout[data-callout="case"][data-callout-metadata*="30-70"] td:first-child { width: 30%; }
+.callout[data-callout="case"][data-callout-metadata*="35-65"] th:first-child,
+.callout[data-callout="case"][data-callout-metadata*="35-65"] td:first-child { width: 35%; }
+.callout[data-callout="case"][data-callout-metadata*="40-60"] th:first-child,
+.callout[data-callout="case"][data-callout-metadata*="40-60"] td:first-child { width: 40%; }
+.callout[data-callout="case"][data-callout-metadata*="60-40"] th:first-child,
+.callout[data-callout="case"][data-callout-metadata*="60-40"] td:first-child { width: 60%; }
+.callout[data-callout="case"][data-callout-metadata*="65-35"] th:first-child,
+.callout[data-callout="case"][data-callout-metadata*="65-35"] td:first-child { width: 65%; }
+.callout[data-callout="case"][data-callout-metadata*="70-30"] th:first-child,
+.callout[data-callout="case"][data-callout-metadata*="70-30"] td:first-child { width: 70%; }
+.callout[data-callout="case"][data-callout-metadata*="75-25"] th:first-child,
+.callout[data-callout="case"][data-callout-metadata*="75-25"] td:first-child { width: 75%; }
 
 /* ==========================================================================
-   6. TABLES — Clean Hairline Grid (noSpaceTables & better-tables friendly)
+   6. TABLES — Rounded Blush-Headed Tables
    ========================================================================== */
 
 .markdown-rendered table,
@@ -1205,7 +1803,7 @@ a.tag:hover {
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid var(--aster-rule);
-  border-radius: 10px;
+  border-radius: var(--table-border-radius);
   overflow: hidden;
   font-variant-numeric: tabular-nums;
   width: auto;
@@ -1215,12 +1813,69 @@ a.tag:hover {
 .markdown-rendered th,
 .markdown-source-view.mod-cm6 .cm-table-widget th {
   background-color: var(--table-header-background);
-  color: var(--aster-ink);
+  color: var(--table-header-color);
   font-weight: 600;
+  text-align: center;
   border: 0;
   border-bottom: 1px solid var(--aster-rule);
   border-right: 1px solid var(--aster-rule);
   padding: 8px 12px;
+}
+
+/* Optional Left Column as Header (Style Settings, frontmatter cssclasses: [table-left-header], or [!table|left]) */
+body.aster-table-left-header .markdown-rendered tbody td:first-child,
+body.aster-table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
+.table-left-header .markdown-rendered tbody td:first-child,
+.table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
+.callout[data-callout="table"][data-callout-metadata*="left"] tbody td:first-child {
+  background-color: var(--table-header-background);
+  color: var(--table-header-color);
+  font-weight: 600;
+  text-align: center;
+}
+
+.callout[data-callout="table"][data-callout-metadata*="left-only"] thead {
+  display: none;
+}
+
+/* Custom [!table] Callout — Pink uppercase table title above a clean rounded table */
+.callout[data-callout="table"] {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+  --callout-color: var(--aster-love-rgb);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v14H4zM4 10h16M10 10v9'/%3E%3C/svg%3E");
+  --aster-icon-size: 14px;
+}
+
+.callout[data-callout="table"] .callout-icon svg {
+  display: none;
+}
+
+.callout[data-callout="table"] > .callout-title {
+  padding: 0 2px 7px;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aster-love);
+}
+
+.callout[data-callout="table"] > .callout-title .callout-title-inner {
+  color: var(--aster-love);
+}
+
+.callout[data-callout="table"] > .callout-content {
+  padding: 0;
+}
+
+.callout[data-callout="table"] table {
+  width: 100%;
+  margin: 0;
 }
 
 .markdown-rendered td,
@@ -1232,16 +1887,12 @@ a.tag:hover {
 }
 
 .markdown-rendered tr:last-child td,
-.markdown-source-view.mod-cm6 .cm-table-widget tr:last-child td {
-  border-bottom: 0;
-}
+.markdown-source-view.mod-cm6 .cm-table-widget tr:last-child td { border-bottom: 0; }
 
 .markdown-rendered th:last-child,
 .markdown-rendered td:last-child,
 .markdown-source-view.mod-cm6 .cm-table-widget th:last-child,
-.markdown-source-view.mod-cm6 .cm-table-widget td:last-child {
-  border-right: 0;
-}
+.markdown-source-view.mod-cm6 .cm-table-widget td:last-child { border-right: 0; }
 
 .markdown-rendered tbody tr:nth-child(even) {
   background-color: var(--table-row-odd-background);
@@ -1289,10 +1940,9 @@ a.tag:hover {
 }
 
 /* ==========================================================================
-   8. BUTTONS, INPUTS, TOGGLES, MODALS, COMMAND PALETTE & PROPERTIES
+   8. BUTTONS, INPUTS, TOGGLES, MODALS, SETTINGS & PROPERTIES
    ========================================================================== */
 
-/* Primary CTA Button — Orbit/Comet Blush Pink (#e6b3c0 + #1f1d1a ink) */
 button.mod-cta {
   background-color: var(--aster-btn);
   color: var(--aster-on);
@@ -1307,31 +1957,24 @@ button.mod-cta:hover {
   color: var(--aster-on);
 }
 
-button.mod-cta:active {
-  opacity: 0.72;
-}
-
-/* Warning / Destructive Button — Comet danger pill */
 button.mod-warning {
-  background-color: var(--aster-nobg);
-  color: var(--aster-bad);
-  border: 1px solid color-mix(in srgb, var(--aster-bad) 35%, transparent);
+  background-color: var(--aster-red-bg);
+  color: var(--aster-red);
+  border: 1px solid color-mix(in srgb, var(--aster-red) 35%, transparent);
   font-weight: 600;
   border-radius: 8px;
 }
 
 button.mod-warning:hover {
-  background-color: var(--aster-bad);
+  background-color: var(--aster-red);
   color: #ffffff;
 }
 
-/* Standard / Outlined Buttons */
 button:not(.clickable-icon):not(.mod-cta):not(.mod-warning) {
   border-radius: 8px;
   font-weight: 500;
 }
 
-/* Inputs & Search */
 input[type="text"],
 input[type="search"],
 input[type="number"],
@@ -1355,20 +1998,10 @@ select.dropdown:focus {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--aster-hot) 22%, transparent);
 }
 
-/* Toggle Switches */
-.checkbox-container {
-  background-color: var(--aster-grey);
-}
+.checkbox-container { background-color: var(--aster-edge); }
+.checkbox-container.is-enabled { background-color: var(--aster-hot); }
+.checkbox-container::after { background-color: #ffffff; }
 
-.checkbox-container.is-enabled {
-  background-color: var(--aster-hot);
-}
-
-.checkbox-container::after {
-  background-color: #ffffff;
-}
-
-/* Modals, Settings & Quick Switcher / Command Palette */
 .modal {
   border: 1px solid var(--aster-edge);
   border-radius: 16px;
@@ -1401,7 +2034,6 @@ input.prompt-input {
   box-shadow: inset 0 0 0 1.5px var(--aster-ring);
 }
 
-/* Settings Navigation */
 .vertical-tab-header {
   background-color: var(--aster-pale);
   border-right: 1px solid var(--aster-rule);
@@ -1418,7 +2050,6 @@ input.prompt-input {
   font-weight: 600;
 }
 
-/* Menus / Context Popovers — Comet floating menu */
 .menu {
   background-color: var(--aster-bg);
   border: 1px solid var(--aster-edge);
@@ -1437,7 +2068,6 @@ input.prompt-input {
   color: var(--aster-ink);
 }
 
-/* Properties / Frontmatter Panel */
 .metadata-container {
   background-color: var(--aster-pale);
   border: 1px solid var(--aster-rule);
@@ -1460,12 +2090,10 @@ input.prompt-input {
 }
 
 /* ==========================================================================
-   9. CANVAS & MERMAID — Comet Dotted Scratchpad & Planet Colors
+   9. CANVAS, MERMAID & COMMUNITY PLUGINS (Iconic, Editing Toolbar, etc.)
    ========================================================================== */
 
-.canvas-wrapper {
-  background-color: var(--aster-bg);
-}
+.canvas-wrapper { background-color: var(--aster-bg); }
 
 .canvas-node-container {
   border-radius: 12px;
@@ -1478,15 +2106,9 @@ input.prompt-input {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--aster-hot) 25%, transparent);
 }
 
-.mermaid {
-  font-family: var(--aster-font-mono);
-}
+.mermaid { font-family: var(--aster-font-mono); }
 
-/* ==========================================================================
-   10. COMMUNITY PLUGIN HARMONIZATION (Rei's Vault Plugins)
-   ========================================================================== */
-
-/* Editing Toolbar — blends cleanly with Orbit's header bar */
+/* Editing Toolbar */
 #editingToolbarModalBar,
 .editingToolbarPopoverBar,
 .editingToolbarCommandsubItem {
@@ -1539,7 +2161,7 @@ input.prompt-input {
   height: 14px;
 }
 
-/* Per-note Notion Subject Color Dots (via frontmatter cssclasses: [subject-blue], etc.) */
+/* Per-note Notion 10-color Subject Dots (via frontmatter cssclasses: [subject-blue], etc.) */
 .markdown-preview-view[class*="subject-"] .inline-title::before,
 .markdown-source-view[class*="subject-"] .inline-title::before {
   content: "";
@@ -1563,13 +2185,11 @@ input.prompt-input {
 .subject-gray      { --subject-dot-color: var(--aster-notion-gray); }
 .subject-lightgray { --subject-dot-color: var(--aster-notion-lightgray); }
 
-/* Focus Ring Accessibility (Orbit/Comet style) */
 :focus-visible {
   outline: 2px solid var(--aster-hot);
   outline-offset: 2px;
 }
 
-/* Smooth reduced-motion respect */
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
