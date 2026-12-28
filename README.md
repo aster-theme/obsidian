@@ -4,8 +4,8 @@
 
 ## Highlights
 
-- **Light & Dark modes:** Crisp warm paper cards (`#ffffff` on `#f1f1ef`) and warm charcoal cards (`#1c1c1b` on `#131312`).
-- **Embedded JetBrains Mono:** Variable `JetBrains Mono` (`100–800`) is bundled directly inside `theme.css`, so it renders identically across desktop and mobile without installing system fonts.
+- **Light & Dark modes (7 paired Background Surfaces):** Defaults to **Petal & Velvet** — whisper-soft blush paper (`#fdf7f8` / `#f7edf0`) and deep plum-velvet (`#1f1820` / `#281f2a`) — with 6 additional paired surfaces (**Dawn / Dusk**, **Parchment / Twilight**, **Cloud / Midnight**, **Cream / Espresso**, **Oat / Umber**, and **Paper / Charcoal**) selectable in Style Settings.
+- **Flexible Typography:** Defaults to crisp **Inter** for UI & notes with embedded variable **JetBrains Mono** (`100–800`) for code — plus embedded variable **Lexend** (`300–800`) and hybrid mono/sans pairings selectable in Style Settings with zero system font installation needed.
 - **Floating-card workspace:** Soft rounded sidebar, editor, and vault-switcher cards, floating pill tabs, dashed breadcrumb header, and a floating bottom-right status pill.
 - **Expressive study formatting:**
   - Four built-in **Color Feels** selectable via Style Settings:
@@ -24,8 +24,9 @@
 If you use the **Style Settings** plugin, Aster exposes options under **Aster**:
 
 - **Color Feel:** `Halo` *(default)*, `Mist`, `Gleam`, or `Still`
+- **Background Surface:** `Petal / Velvet` *(default)*, `Dawn / Dusk`, `Parchment / Twilight`, `Cloud / Midnight`, `Cream / Espresso`, `Oat / Umber`, or `Paper / Charcoal`
 - **Highlight Color:** `Blush Rose` *(default)*, `Sunbeam Yellow`, `Warm Peach`, `Sage Mint`, `Seafoam Teal`, `Sky Blue`, or `Sleep Lavender` *(plus inline `<mark class="hl-yellow">` etc. for multi-color notes)*
-- **Use system sans-serif for note body text**
+- **Font Pairing:** `Inter` *(default)*, `Inter Notes + JetBrains Mono UI & Headings`, `Lexend`, `Lexend Notes + JetBrains Mono UI & Headings`, or `JetBrains Mono (Orbit & Comet)`
 - **Left-align inline note titles**
 - **Classic flat workspace layout** (turns off floating cards)
 - **Subtle dotted paper in notes** (Comet scratchpad dot grid)
