@@ -1738,10 +1738,28 @@ a.tag:hover {
   overflow: hidden;
 }
 
-/* Give callouts breathing room above & below in Live Preview */
+/* Give callouts clean breathing room above & below in both Live Preview and Reading View */
+.markdown-rendered .callout {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
 .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout {
-  margin-top: 12px;
-  margin-bottom: 12px;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover {
+  box-shadow: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover > .callout:not([data-callout="case"]):not([data-callout="table"]) {
+  box-shadow: inset 4px 0 0 0 rgb(var(--callout-color)), 0 0 0 1px var(--aster-edge);
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout > .edit-block-button {
+  top: 18px;
+  right: 8px;
 }
 
 .callout-title {
