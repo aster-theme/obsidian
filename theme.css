@@ -2009,7 +2009,75 @@ a.tag:hover {
   --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10M7 21h10M8 3v4l4 5 4-5V3M8 21v-4l4-5 4 5v4'/%3E%3C/svg%3E");
 }
 
-/* Custom [!case] Callout — Pink uppercase kicker above rounded pale card + 2-col bottom table boxes */
+/* ==========================================================================
+   6. TABLES — Rounded Blush-Headed Tables
+   ========================================================================== */
+
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--aster-rule);
+  border-radius: var(--table-border-radius);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  width: auto;
+  max-width: 100%;
+}
+
+.markdown-rendered th,
+.markdown-source-view.mod-cm6 .cm-table-widget th {
+  background-color: var(--table-header-background);
+  color: var(--table-header-color);
+  font-weight: 600;
+  text-align: center;
+  border: 0;
+  border-bottom: 1px solid var(--aster-rule);
+  border-right: 1px solid var(--aster-rule);
+  padding: 8px 12px;
+}
+
+.markdown-rendered td,
+.markdown-source-view.mod-cm6 .cm-table-widget td {
+  border: 0;
+  border-bottom: 1px solid var(--aster-rule);
+  border-right: 1px solid var(--aster-rule);
+  padding: 7px 12px;
+}
+
+.markdown-rendered tr:last-child td,
+.markdown-source-view.mod-cm6 .cm-table-widget tr:last-child td { border-bottom: 0; }
+
+.markdown-rendered th:last-child,
+.markdown-rendered td:last-child,
+.markdown-source-view.mod-cm6 .cm-table-widget th:last-child,
+.markdown-source-view.mod-cm6 .cm-table-widget td:last-child { border-right: 0; }
+
+.markdown-rendered tbody tr:nth-child(even) {
+  background-color: var(--table-row-odd-background);
+}
+
+.markdown-rendered tbody tr:hover {
+  background-color: var(--table-row-background-hover);
+}
+
+/* Optional Left Column as Header (Style Settings, frontmatter cssclasses: [table-left-header], or [!table|left]) */
+body.aster-table-left-header .markdown-rendered tbody td:first-child,
+body.aster-table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
+.table-left-header .markdown-rendered tbody td:first-child,
+.table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
+.callout[data-callout="table"][data-callout-metadata*="left"] tbody td:first-child {
+  background-color: var(--table-header-background);
+  color: var(--table-header-color);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ==========================================================================
+   6B. CUSTOM [!case] & [!table] CALLOUTS (placed after tables to win cascade)
+   ========================================================================== */
+
+/* Custom [!case] Callout — Pink uppercase header above rounded pale card + flush split table boxes */
 .callout[data-callout="case"] {
   background: transparent;
   box-shadow: none;
@@ -2054,31 +2122,48 @@ a.tag:hover {
 }
 
 .callout[data-callout="case"] > .callout-content > :first-child:not(table):not(.table-wrapper) {
-  margin-top: 16px;
+  margin-top: 15px;
 }
 
 .callout[data-callout="case"] > .callout-content > :last-child:not(table):not(.table-wrapper) {
-  margin-bottom: 16px;
+  margin-bottom: 15px;
 }
 
-.callout[data-callout="case"] table {
+.callout[data-callout="case"] > .callout-content > .table-wrapper {
   width: 100%;
+  margin: 14px 0 0 0;
+  padding: 0;
+}
+
+.callout[data-callout="case"] > .callout-content > .table-wrapper:first-child {
+  margin-top: 0;
+}
+
+.callout[data-callout="case"] table,
+.markdown-rendered .callout[data-callout="case"] table {
+  width: 100% !important;
   max-width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
-  border: 0;
-  border-top: 1px solid var(--aster-rule);
-  border-radius: 0;
+  border: 0 !important;
+  border-top: 1px solid var(--aster-rule) !important;
+  border-radius: 0 !important;
   margin: 14px 0 0 0;
+}
+
+.callout[data-callout="case"] > .callout-content > .table-wrapper table,
+.markdown-rendered .callout[data-callout="case"] > .callout-content > .table-wrapper table {
+  margin-top: 0;
 }
 
 .callout[data-callout="case"] > .callout-content > table:first-child,
 .callout[data-callout="case"] > .callout-content > .table-wrapper:first-child table {
   margin-top: 0;
-  border-top: 0;
+  border-top: 0 !important;
 }
 
-.callout[data-callout="case"] th {
+.callout[data-callout="case"] th,
+.markdown-rendered .callout[data-callout="case"] th {
   background-color: var(--aster-tint);
   color: var(--aster-tabink);
   font-size: 11px;
@@ -2092,10 +2177,14 @@ a.tag:hover {
   border-right: 1px solid var(--aster-rule);
 }
 
-.callout[data-callout="case"] td {
+body.aster-table-left-header .callout[data-callout="case"] tbody td:first-child,
+.callout[data-callout="case"] td,
+.markdown-rendered .callout[data-callout="case"] td {
   background-color: var(--aster-bg);
   color: var(--aster-ink);
   font-size: 0.92em;
+  font-weight: 400;
+  text-align: left;
   vertical-align: top;
   padding: 12px 16px;
   border: 0;
@@ -2104,82 +2193,22 @@ a.tag:hover {
 }
 
 .callout[data-callout="case"] th:last-child,
-.callout[data-callout="case"] td:last-child {
+.callout[data-callout="case"] td:last-child,
+.markdown-rendered .callout[data-callout="case"] th:last-child,
+.markdown-rendered .callout[data-callout="case"] td:last-child {
   border-right: 0;
 }
 
-.callout[data-callout="case"] tbody tr:last-child td {
+.callout[data-callout="case"] tbody tr:last-child td,
+.markdown-rendered .callout[data-callout="case"] tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.callout[data-callout="case"] tbody tr:hover td {
+.callout[data-callout="case"] tbody tr:nth-child(even) td,
+.callout[data-callout="case"] tbody tr:hover td,
+.markdown-rendered .callout[data-callout="case"] tbody tr:nth-child(even) td,
+.markdown-rendered .callout[data-callout="case"] tbody tr:hover td {
   background-color: var(--aster-bg);
-}
-
-/* Adjustable [!case] column widths via callout metadata (e.g. [!case|30-70], [!case|40-60], [!case|auto]) */
-.callout[data-callout="case"][data-callout-metadata*="auto"] table {
-  table-layout: auto;
-}
-
-.callout[data-callout="case"][data-callout-metadata*="25-75"] th:first-child,
-.callout[data-callout="case"][data-callout-metadata*="25-75"] td:first-child { width: 25%; }
-.callout[data-callout="case"][data-callout-metadata*="30-70"] th:first-child,
-.callout[data-callout="case"][data-callout-metadata*="30-70"] td:first-child { width: 30%; }
-.callout[data-callout="case"][data-callout-metadata*="35-65"] th:first-child,
-.callout[data-callout="case"][data-callout-metadata*="35-65"] td:first-child { width: 35%; }
-.callout[data-callout="case"][data-callout-metadata*="40-60"] th:first-child,
-.callout[data-callout="case"][data-callout-metadata*="40-60"] td:first-child { width: 40%; }
-.callout[data-callout="case"][data-callout-metadata*="60-40"] th:first-child,
-.callout[data-callout="case"][data-callout-metadata*="60-40"] td:first-child { width: 60%; }
-.callout[data-callout="case"][data-callout-metadata*="65-35"] th:first-child,
-.callout[data-callout="case"][data-callout-metadata*="65-35"] td:first-child { width: 65%; }
-.callout[data-callout="case"][data-callout-metadata*="70-30"] th:first-child,
-.callout[data-callout="case"][data-callout-metadata*="70-30"] td:first-child { width: 70%; }
-.callout[data-callout="case"][data-callout-metadata*="75-25"] th:first-child,
-.callout[data-callout="case"][data-callout-metadata*="75-25"] td:first-child { width: 75%; }
-
-/* ==========================================================================
-   6. TABLES — Rounded Blush-Headed Tables
-   ========================================================================== */
-
-.markdown-rendered table,
-.markdown-source-view.mod-cm6 .cm-table-widget table {
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--aster-rule);
-  border-radius: var(--table-border-radius);
-  overflow: hidden;
-  font-variant-numeric: tabular-nums;
-  width: auto;
-  max-width: 100%;
-}
-
-.markdown-rendered th,
-.markdown-source-view.mod-cm6 .cm-table-widget th {
-  background-color: var(--table-header-background);
-  color: var(--table-header-color);
-  font-weight: 600;
-  text-align: center;
-  border: 0;
-  border-bottom: 1px solid var(--aster-rule);
-  border-right: 1px solid var(--aster-rule);
-  padding: 8px 12px;
-}
-
-/* Optional Left Column as Header (Style Settings, frontmatter cssclasses: [table-left-header], or [!table|left]) */
-body.aster-table-left-header .markdown-rendered tbody td:first-child,
-body.aster-table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
-.table-left-header .markdown-rendered tbody td:first-child,
-.table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
-.callout[data-callout="table"][data-callout-metadata*="left"] tbody td:first-child {
-  background-color: var(--table-header-background);
-  color: var(--table-header-color);
-  font-weight: 600;
-  text-align: center;
-}
-
-.callout[data-callout="table"][data-callout-metadata*="left-only"] thead {
-  display: none;
 }
 
 /* Custom [!table] Callout — Pink uppercase table title above a clean rounded table */
@@ -2218,34 +2247,73 @@ body.aster-table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbod
   padding: 0;
 }
 
-.callout[data-callout="table"] table {
-  width: 100%;
+.callout[data-callout="table"] table,
+.markdown-rendered .callout[data-callout="table"] table {
+  width: 100% !important;
+  table-layout: fixed;
   margin: 0;
 }
 
-.markdown-rendered td,
-.markdown-source-view.mod-cm6 .cm-table-widget td {
-  border: 0;
-  border-bottom: 1px solid var(--aster-rule);
-  border-right: 1px solid var(--aster-rule);
-  padding: 7px 12px;
+.callout[data-callout="table"][data-callout-metadata*="left-only"] thead {
+  display: none;
 }
 
-.markdown-rendered tr:last-child td,
-.markdown-source-view.mod-cm6 .cm-table-widget tr:last-child td { border-bottom: 0; }
-
-.markdown-rendered th:last-child,
-.markdown-rendered td:last-child,
-.markdown-source-view.mod-cm6 .cm-table-widget th:last-child,
-.markdown-source-view.mod-cm6 .cm-table-widget td:last-child { border-right: 0; }
-
-.markdown-rendered tbody tr:nth-child(even) {
-  background-color: var(--table-row-odd-background);
+/* Adjustable column widths for BOTH [!case|...] and [!table|...]
+   Examples: [!case|30-70], [!table|40-60], [!table|left 30-70], [!table|auto] */
+.callout[data-callout="case"][data-callout-metadata*="auto"] table,
+.callout[data-callout="table"][data-callout-metadata*="auto"] table {
+  table-layout: auto;
 }
 
-.markdown-rendered tbody tr:hover {
-  background-color: var(--table-row-background-hover);
-}
+.callout[data-callout="case"][data-callout-metadata*="20-80"] :is(th, td):first-child,
+.callout[data-callout="table"][data-callout-metadata*="20-80"] :is(th, td):first-child { width: 20%; }
+.callout[data-callout="case"][data-callout-metadata*="20-80"] :is(th, td):nth-child(2),
+.callout[data-callout="table"][data-callout-metadata*="20-80"] :is(th, td):nth-child(2) { width: 80%; }
+
+.callout[data-callout="case"][data-callout-metadata*="25-75"] :is(th, td):first-child,
+.callout[data-callout="table"][data-callout-metadata*="25-75"] :is(th, td):first-child { width: 25%; }
+.callout[data-callout="case"][data-callout-metadata*="25-75"] :is(th, td):nth-child(2),
+.callout[data-callout="table"][data-callout-metadata*="25-75"] :is(th, td):nth-child(2) { width: 75%; }
+
+.callout[data-callout="case"][data-callout-metadata*="30-70"] :is(th, td):first-child,
+.callout[data-callout="table"][data-callout-metadata*="30-70"] :is(th, td):first-child { width: 30%; }
+.callout[data-callout="case"][data-callout-metadata*="30-70"] :is(th, td):nth-child(2),
+.callout[data-callout="table"][data-callout-metadata*="30-70"] :is(th, td):nth-child(2) { width: 70%; }
+
+.callout[data-callout="case"][data-callout-metadata*="35-65"] :is(th, td):first-child,
+.callout[data-callout="table"][data-callout-metadata*="35-65"] :is(th, td):first-child { width: 35%; }
+.callout[data-callout="case"][data-callout-metadata*="35-65"] :is(th, td):nth-child(2),
+.callout[data-callout="table"][data-callout-metadata*="35-65"] :is(th, td):nth-child(2) { width: 65%; }
+
+.callout[data-callout="case"][data-callout-metadata*="40-60"] :is(th, td):first-child,
+.callout[data-callout="table"][data-callout-metadata*="40-60"] :is(th, td):first-child { width: 40%; }
+.callout[data-callout="case"][data-callout-metadata*="40-60"] :is(th, td):nth-child(2),
+.callout[data-callout="table"][data-callout-metadata*="40-60"] :is(th, td):nth-child(2) { width: 60%; }
+
+.callout[data-callout="case"][data-callout-metadata*="60-40"] :is(th, td):first-child,
+.callout[data-callout="table"][data-callout-metadata*="60-40"] :is(th, td):first-child { width: 60%; }
+.callout[data-callout="case"][data-callout-metadata*="60-40"] :is(th, td):nth-child(2),
+.callout[data-callout="table"][data-callout-metadata*="60-40"] :is(th, td):nth-child(2) { width: 40%; }
+
+.callout[data-callout="case"][data-callout-metadata*="65-35"] :is(th, td):first-child,
+.callout[data-callout="table"][data-callout-metadata*="65-35"] :is(th, td):first-child { width: 65%; }
+.callout[data-callout="case"][data-callout-metadata*="65-35"] :is(th, td):nth-child(2),
+.callout[data-callout="table"][data-callout-metadata*="65-35"] :is(th, td):nth-child(2) { width: 35%; }
+
+.callout[data-callout="case"][data-callout-metadata*="70-30"] :is(th, td):first-child,
+.callout[data-callout="table"][data-callout-metadata*="70-30"] :is(th, td):first-child { width: 70%; }
+.callout[data-callout="case"][data-callout-metadata*="70-30"] :is(th, td):nth-child(2),
+.callout[data-callout="table"][data-callout-metadata*="70-30"] :is(th, td):nth-child(2) { width: 30%; }
+
+.callout[data-callout="case"][data-callout-metadata*="75-25"] :is(th, td):first-child,
+.callout[data-callout="table"][data-callout-metadata*="75-25"] :is(th, td):first-child { width: 75%; }
+.callout[data-callout="case"][data-callout-metadata*="75-25"] :is(th, td):nth-child(2),
+.callout[data-callout="table"][data-callout-metadata*="75-25"] :is(th, td):nth-child(2) { width: 25%; }
+
+.callout[data-callout="case"][data-callout-metadata*="80-20"] :is(th, td):first-child,
+.callout[data-callout="table"][data-callout-metadata*="80-20"] :is(th, td):first-child { width: 80%; }
+.callout[data-callout="case"][data-callout-metadata*="80-20"] :is(th, td):nth-child(2),
+.callout[data-callout="table"][data-callout-metadata*="80-20"] :is(th, td):nth-child(2) { width: 20%; }
 
 /* ==========================================================================
    7. CODE BLOCKS & INLINE CODE
