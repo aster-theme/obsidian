@@ -1738,15 +1738,15 @@ a.tag:hover {
   overflow: hidden;
 }
 
-/* Give callouts clean breathing room above & below in both Live Preview and Reading View */
+/* Give callouts subtle half-line breathing room above & below in Live Preview and Reading View */
 .markdown-rendered .callout {
-  margin-top: 16px;
-  margin-bottom: 16px;
+  margin-top: 8px;
+  margin-bottom: 8px;
 }
 
 .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout {
-  padding-top: 12px !important;
-  padding-bottom: 12px !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
 }
 
 .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover {
@@ -1758,7 +1758,7 @@ a.tag:hover {
 }
 
 .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout > .edit-block-button {
-  top: 18px;
+  top: 12px;
   right: 8px;
 }
 
