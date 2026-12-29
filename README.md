@@ -14,7 +14,7 @@
   - **Gleam** — livelier, brighter accents with a sage-pill **H6**
   - **Halo** — underlined berry-rose **H1**, borderless pastel pill halos on **H2–H5**, plain sage-green **H6**
   - **Still** — quiet monochrome Orbit & Comet ink
-- **Flexible Typography (Zero Installs Required):** Defaults to crisp **Inter** for UI & notes with embedded variable **JetBrains Mono** (`100–800`) for code — plus embedded variable **Lexend** (`300–800`) and hybrid mono/sans pairings selectable in Style Settings.
+- **Flexible Typography (Zero Installs Required):** Defaults to crisp **Inter** for UI & notes with embedded variable **JetBrains Mono** (`100–800`) for code — plus 6 embedded sans-serif reading candidates (**Plus Jakarta Sans**, **IBM Plex Sans**, **Figtree**, **Source Sans 3**, **Geist**, **DM Sans**) and full **JetBrains Mono** switchable live in Style Settings.
 - **Expressive Study Formatting:**
   - Dusty berry **Bold**, soft teal *Italic*, sleep lavender ***Bold + Italic***, solid `2px` rose <u>Underline</u>, honey-gold ~~Strikethrough~~, organic `10px 5px` pastel `==Highlights==` (7 selectable colors), soft-pill `[[Internal Links]]`, and blush-filled checkboxes.
   - **Colorful Depth-Coded Nested Bullets:** `●` rose → `○` gold → `◆` pine → `›` iris → `✦` foam → `–` sage, paired with matching tinted indentation guides and depth-colored numbered lists.
@@ -64,7 +64,7 @@ If you use the **Style Settings** plugin, Aster exposes options under **Aster**:
 - **Color Feel:** `Mist` *(default)*, `Gleam`, `Halo`, or `Still`
 - **Background Surface:** `Petal / Velvet` *(default)*, `Cloud / Midnight`, `Oat / Umber`, or `Paper / Charcoal`
 - **Highlight Color:** `Blush Rose` *(default)*, `Sunbeam Yellow`, `Warm Peach`, `Sage Mint`, `Seafoam Teal`, `Sky Blue`, or `Sleep Lavender` *(plus inline `<mark class="hl-yellow">` etc. for multi-color notes)*
-- **Font Pairing:** `Inter` *(default)*, `Inter Notes + JetBrains Mono UI & Headings`, `Lexend`, `Lexend Notes + JetBrains Mono UI & Headings`, or `JetBrains Mono (Orbit & Comet)`
+- **Font Pairing:** `Inter` *(default)*, `Plus Jakarta Sans`, `IBM Plex Sans`, `Figtree`, `Source Sans 3`, `Geist`, `DM Sans`, or `JetBrains Mono (Orbit & Comet)`
 - **Tables:**
   - **Table Header Highlight:** `Top row only` *(default)*, `Top row + Left column`, `Left column only`, or `None (plain cells)`
   - **Table Row Shading:** `Alternating rows (full row)` *(default)* or `Solid (no alternating rows)`
