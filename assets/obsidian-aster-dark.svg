@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120" role="img" aria-label="Aster for Obsidian icon (dark)">
+  <title>Aster for Obsidian</title>
+  <rect width="120" height="120" rx="28" fill="#1f1820"/>
+  <rect x="1.5" y="1.5" width="117" height="117" rx="26.5" fill="none" stroke="#433447" stroke-width="2"/>
+  <polygon points="63,18 31,41 59,49" fill="#f5dce3" stroke="#1f1820" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="63,18 94,53 59,49" fill="#e6b3c0" stroke="#1f1820" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="31,41 26,75 52,74 59,49" fill="#db9cad" stroke="#1f1820" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="59,49 94,53 88,92 52,74" fill="#cc7b91" stroke="#1f1820" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="26,75 54,102 52,74" fill="#9c5268" stroke="#1f1820" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="52,74 88,92 54,102" fill="#73384c" stroke="#1f1820" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M94 16 C96.64 24.36 96.64 24.36 105 27 C96.64 29.64 96.64 29.64 94 38 C91.36 29.64 91.36 29.64 83 27 C91.36 24.36 91.36 24.36 94 16 Z" fill="#f0bccb"/>
+  <path d="M24 22.5 C25.32 26.68 25.32 26.68 29.5 28 C25.32 29.32 25.32 29.32 24 33.5 C22.68 29.32 22.68 29.32 18.5 28 C22.68 26.68 22.68 26.68 24 22.5 Z" fill="#b27687"/>
+</svg>

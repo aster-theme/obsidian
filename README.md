@@ -82,3 +82,11 @@ If you use the **Style Settings** plugin, Aster exposes options under **Aster**:
 1. Download [`manifest.json`](manifest.json) and [`theme.css`](theme.css).
 2. Place both files inside `<your-vault>/.obsidian/themes/Aster/`.
 3. Enable **Aster** in **Settings → Appearance → Themes**.
+
+## App Icons
+
+Custom **Blush Crystal** Obsidian app icons are included in [`assets/`](assets/) in **SVG**, **512×512 PNG**, and multi-size Windows **`.ico`** formats:
+
+| Petal Light | Velvet Dark |
+| :---: | :---: |
+| <img src="assets/obsidian-aster-light.svg" width="88" alt="Obsidian Aster Light Icon"><br>[SVG](assets/obsidian-aster-light.svg) · [PNG](assets/obsidian-aster-light.png) · [ICO](assets/obsidian-aster-light.ico) | <img src="assets/obsidian-aster-dark.svg" width="88" alt="Obsidian Aster Dark Icon"><br>[SVG](assets/obsidian-aster-dark.svg) · [PNG](assets/obsidian-aster-dark.png) · [ICO](assets/obsidian-aster-dark.ico) |
