@@ -4,7 +4,7 @@
 
 ## Highlights
 
-- **Light & Dark modes (4 curated Background Surfaces):** Defaults to **Petal & Velvet** — airy whisper-blush porcelain (`#fffbfc` / `#fbf4f6`) and deep plum-velvet (`#1f1820` / `#281f2a`) — plus **Cloud / Midnight** (`#fffdf9` / `#181a24`), **Oat / Umber** (`#f9f6f0` / `#1b1917`), and **Paper / Charcoal** (`#ffffff` / `#1c1c1b`) selectable in Style Settings.
+- **Light & Dark modes (4 curated Background Surfaces):** Defaults to **Petal & Velvet** — warm airy blush porcelain (`#fffdfc` / `#fcf7f6`) and deep plum-velvet (`#1f1820` / `#281f2a`) — plus **Cloud / Midnight** (`#fffdf9` / `#181a24`), **Oat / Umber** (`#f9f6f0` / `#1b1917`), and **Paper / Charcoal** (`#ffffff` / `#1c1c1b`) selectable in Style Settings.
 - **Flexible Typography:** Defaults to crisp **Inter** for UI & notes with embedded variable **JetBrains Mono** (`100–800`) for code — plus embedded variable **Lexend** (`300–800`) and hybrid mono/sans pairings selectable in Style Settings with zero system font installation needed.
 - **Floating-card workspace:** Soft rounded sidebar, editor, and vault-switcher cards, floating pill tabs, dashed breadcrumb header, and a floating bottom-right status pill.
 - **Expressive study formatting:**

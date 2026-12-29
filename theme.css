@@ -72,7 +72,7 @@ settings:
     allowEmpty: false
     default: aster-surface-petal
     options:
-      - label: Petal / Velvet — Airy blush porcelain (#fffbfc)
+      - label: Petal / Velvet — Warm airy blush porcelain (#fffdfc)
         value: aster-surface-petal
       - label: Cloud / Midnight — Airy warm off-white (#fffdf9)
         value: aster-surface-cloud
@@ -336,23 +336,23 @@ body.aster-body-sans {
 }
 
 /* --------------------------------------------------------------------------
-   LIGHT MODE — Aster Petal (Airy Blush Porcelain: #fffbfc on #f5eaee frame)
+   LIGHT MODE — Aster Petal (Warm Airy Blush: #fffdfc on #f7efed frame)
    -------------------------------------------------------------------------- */
 
 .theme-light {
   color-scheme: light;
 
-  /* Surfaces (Aster Petal — airy whisper-blush porcelain) */
-  --aster-frame: #f5eaee;
-  --aster-bg: #fffbfc;
-  --aster-pale: #fbf4f6;
-  --aster-soft: #f8eff2;
-  --aster-dayband: #f5eaee;
-  --aster-rule: #ece0e4;
-  --aster-edge: #e0ced4;
-  --aster-ink: #463a42;
-  --aster-dim: #7d6e78;
-  --aster-faint: #a1929c;
+  /* Surfaces (Aster Petal — ultra-light warm blush porcelain) */
+  --aster-frame: #f7efed;
+  --aster-bg: #fffdfc;
+  --aster-pale: #fcf7f6;
+  --aster-soft: #f9f3f2;
+  --aster-dayband: #f7efed;
+  --aster-rule: #efe5e3;
+  --aster-edge: #e3d5d2;
+  --aster-ink: #453b40;
+  --aster-dim: #7c7076;
+  --aster-faint: #a3969c;
 
   /* Blush & Rose Accents */
   --aster-pick: #f7e4e9;
@@ -417,8 +417,8 @@ body.aster-body-sans {
   --aster-red-bg: #fdebec;
   --aster-purple-bg: #f1edfa;
   --aster-brown-bg: #f5efe9;
-  --aster-slate-bg: #f1f0f5;
-  --aster-gray-bg: #f6eff1;
+  --aster-slate-bg: #f2f1f4;
+  --aster-gray-bg: #f7f1f0;
 
   /* Halo Header Pills (Light — crisp pastel + subtle ring border) */
   --aster-halo2-bg: #f5dce3; --aster-halo2-bd: #e6b8c6; --aster-halo2-ink: #a84866;
@@ -465,18 +465,18 @@ body.aster-body-sans {
   --color-pink: var(--aster-pink);
   --color-pink-rgb: var(--aster-pink-rgb);
 
-  --color-base-00: #fffbfc;
-  --color-base-05: #fdf7f9;
-  --color-base-10: #fbf4f6;
-  --color-base-20: #f8eff2;
-  --color-base-25: #f5eaee;
-  --color-base-30: #ece0e4;
-  --color-base-35: #e0ced4;
-  --color-base-40: #c7b4bc;
-  --color-base-50: #a1929c;
-  --color-base-60: #7d6e78;
-  --color-base-70: #5e505a;
-  --color-base-100: #463a42;
+  --color-base-00: #fffdfc;
+  --color-base-05: #fefaf9;
+  --color-base-10: #fcf7f6;
+  --color-base-20: #f9f3f2;
+  --color-base-25: #f7efed;
+  --color-base-30: #efe5e3;
+  --color-base-35: #e3d5d2;
+  --color-base-40: #cabcb9;
+  --color-base-50: #a3969c;
+  --color-base-60: #7c7076;
+  --color-base-70: #5c5056;
+  --color-base-100: #453b40;
 
   /* Workspace Surfaces */
   --background-primary: var(--aster-bg);
@@ -511,7 +511,7 @@ body.aster-body-sans {
 
   /* Interactive & Accents */
   --interactive-normal: var(--aster-soft);
-  --interactive-hover: #f2e4e9;
+  --interactive-hover: #f4eae8;
   --interactive-accent: var(--aster-btn);
   --interactive-accent-hover: #dfa3b3;
   --text-on-accent: var(--aster-on);
@@ -606,18 +606,18 @@ body.aster-body-sans {
   --table-header-background-hover: var(--aster-tab);
   --table-header-color: var(--aster-tabink);
   --table-row-even-background: var(--aster-bg);
-  --table-row-odd-background: rgba(251, 244, 246, 0.72);
+  --table-row-odd-background: rgba(252, 247, 246, 0.72);
   --table-row-background-hover: var(--aster-tint);
   --table-border-color: var(--aster-rule);
   --table-header-border-color: var(--aster-rule);
 
   --scrollbar-bg: transparent;
-  --scrollbar-thumb-bg: rgba(125, 110, 120, 0.22);
+  --scrollbar-thumb-bg: rgba(124, 112, 118, 0.22);
   --scrollbar-active-thumb-bg: rgba(204, 123, 145, 0.55);
 
-  --graph-line: #ece0e4;
-  --graph-node: #7d6e78;
-  --graph-node-unresolved: #c7b4bc;
+  --graph-line: #efe5e3;
+  --graph-node: #7c7076;
+  --graph-node-unresolved: #cabcb9;
   --graph-node-focused: #cc7b91;
   --graph-node-tag: #5d87a4;
   --graph-node-attachment: #458a85;
