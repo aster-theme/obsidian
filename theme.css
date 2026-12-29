@@ -148,14 +148,41 @@ settings:
     title: Compact file explorer
     description: Tighter vertical spacing in the file tree and outline.
     type: class-toggle
-  - id: aster-table-left-header
-    title: Style left table column as header
-    description: Highlight the leftmost column of tables like the top header row (or use [!table|left] per table).
-    type: class-toggle
   - id: aster-plain-bullets
     title: Use plain rose bullets
     description: Turn off colorful depth-coded bullet shapes and indentation guides.
     type: class-toggle
+  - id: aster-tables-heading
+    title: Tables
+    type: heading
+    level: 2
+    collapsed: false
+  - id: aster-table-header-mode
+    title: Table Header Highlight
+    description: Choose whether to highlight the top row, left column, both, or neither (override per table with [!table|top], [!table|both], [!table|left-col], [!table|left-only], or [!table|plain]).
+    type: class-select
+    allowEmpty: false
+    default: aster-tbl-top
+    options:
+      - label: Top row only (default)
+        value: aster-tbl-top
+      - label: Top row + Left column
+        value: aster-tbl-both
+      - label: Left column only
+        value: aster-tbl-left
+      - label: None (plain cells)
+        value: aster-tbl-none
+  - id: aster-table-stripe-mode
+    title: Table Row Shading
+    description: Shade every second row across the entire row, or keep all rows uniform.
+    type: class-select
+    allowEmpty: false
+    default: aster-tbl-striped
+    options:
+      - label: Alternating rows (full row)
+        value: aster-tbl-striped
+      - label: Solid (no alternating rows)
+        value: aster-tbl-solid
 */
 
 /* ==========================================================================
@@ -606,10 +633,12 @@ body.aster-body-sans {
   --table-header-background-hover: var(--aster-tab);
   --table-header-color: var(--aster-tabink);
   --table-row-even-background: var(--aster-bg);
-  --table-row-odd-background: rgba(252, 247, 246, 0.72);
+  --table-row-odd-background: var(--aster-soft);
+  --table-row-alt-background: transparent;
+  --table-column-alt-background: transparent;
   --table-row-background-hover: var(--aster-tint);
-  --table-border-color: var(--aster-rule);
-  --table-header-border-color: var(--aster-rule);
+  --table-border-color: var(--aster-edge);
+  --table-header-border-color: var(--aster-edge);
 
   --scrollbar-bg: transparent;
   --scrollbar-thumb-bg: rgba(124, 112, 118, 0.22);
@@ -895,10 +924,12 @@ body.aster-body-sans {
   --table-header-background-hover: var(--aster-pick);
   --table-header-color: var(--aster-tabink);
   --table-row-even-background: var(--aster-bg);
-  --table-row-odd-background: rgba(40, 31, 42, 0.52);
+  --table-row-odd-background: var(--aster-pale);
+  --table-row-alt-background: transparent;
+  --table-column-alt-background: transparent;
   --table-row-background-hover: var(--aster-tint);
-  --table-border-color: var(--aster-rule);
-  --table-header-border-color: var(--aster-rule);
+  --table-border-color: var(--aster-edge);
+  --table-header-border-color: var(--aster-edge);
 
   --scrollbar-bg: transparent;
   --scrollbar-thumb-bg: rgba(168, 150, 166, 0.22);
@@ -930,7 +961,7 @@ body.aster-body-sans {
   --aster-slate-bg: #f0f2f5;
   --aster-gray-bg: #f3eee7;
   --interactive-hover: #eae3da;
-  --table-row-odd-background: rgba(247, 243, 237, 0.72);
+  --table-row-odd-background: var(--aster-soft);
 }
 
 .theme-dark.aster-surface-cloud {
@@ -947,7 +978,7 @@ body.aster-body-sans {
   --aster-slate-bg: #222635;
   --aster-gray-bg: #282c3c;
   --interactive-hover: #303549;
-  --table-row-odd-background: rgba(32, 35, 48, 0.52);
+  --table-row-odd-background: var(--aster-pale);
 }
 
 .theme-light.aster-surface-oat {
@@ -964,7 +995,7 @@ body.aster-body-sans {
   --aster-slate-bg: #eceff0;
   --aster-gray-bg: #ece6dc;
   --interactive-hover: #e3dbce;
-  --table-row-odd-background: rgba(241, 236, 227, 0.72);
+  --table-row-odd-background: var(--aster-soft);
 }
 
 .theme-dark.aster-surface-oat {
@@ -981,7 +1012,7 @@ body.aster-body-sans {
   --aster-slate-bg: #282726;
   --aster-gray-bg: #2e2a26;
   --interactive-hover: #37332e;
-  --table-row-odd-background: rgba(36, 33, 30, 0.52);
+  --table-row-odd-background: var(--aster-pale);
 }
 
 .theme-light.aster-surface-paper {
@@ -998,7 +1029,7 @@ body.aster-body-sans {
   --aster-slate-bg: #f1f3f5;
   --aster-gray-bg: #f1f1ef;
   --interactive-hover: #e8e7e3;
-  --table-row-odd-background: rgba(247, 247, 245, 0.65);
+  --table-row-odd-background: #f5f5f3;
 }
 
 .theme-dark.aster-surface-paper {
@@ -1015,7 +1046,7 @@ body.aster-body-sans {
   --aster-slate-bg: #25282c;
   --aster-gray-bg: #2c2c2b;
   --interactive-hover: #363634;
-  --table-row-odd-background: rgba(44, 44, 43, 0.4);
+  --table-row-odd-background: var(--aster-pale);
 }
 
 /* Gleam Color Feel Accent Override (Style Settings) */
@@ -2048,67 +2079,125 @@ a.tag:hover {
 }
 
 /* ==========================================================================
-   6. TABLES — Rounded Blush-Headed Tables
+   6. TABLES — Crisp Outlined Tables, Full-Row Striping & Selectable Headers
    ========================================================================== */
 
 .markdown-rendered table,
 .markdown-source-view.mod-cm6 .cm-table-widget table {
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--aster-rule);
-  border-radius: var(--table-border-radius);
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid var(--table-border-color) !important;
+  border-radius: var(--table-border-radius) !important;
+  background-color: var(--table-background);
   overflow: hidden;
   font-variant-numeric: tabular-nums;
   width: auto;
   max-width: 100%;
 }
 
+/* Top Header Row (default: highlighted in blush; overridden by aster-tbl-left / aster-tbl-none / [!table|plain]) */
 .markdown-rendered th,
 .markdown-source-view.mod-cm6 .cm-table-widget th {
   background-color: var(--table-header-background);
   color: var(--table-header-color);
   font-weight: 600;
   text-align: center;
-  border: 0;
-  border-bottom: 1px solid var(--aster-rule);
-  border-right: 1px solid var(--aster-rule);
+  border: 0 !important;
+  border-bottom: 1px solid var(--table-border-color) !important;
+  border-right: 1px solid var(--table-border-color) !important;
   padding: 8px 12px;
 }
 
+/* Body Cells — opaque base background so dotted paper never bleeds through */
 .markdown-rendered td,
 .markdown-source-view.mod-cm6 .cm-table-widget td {
-  border: 0;
-  border-bottom: 1px solid var(--aster-rule);
-  border-right: 1px solid var(--aster-rule);
+  background-color: var(--table-background);
+  color: var(--aster-ink);
+  border: 0 !important;
+  border-bottom: 1px solid var(--table-border-color) !important;
+  border-right: 1px solid var(--table-border-color) !important;
   padding: 7px 12px;
 }
 
 .markdown-rendered tr:last-child td,
-.markdown-source-view.mod-cm6 .cm-table-widget tr:last-child td { border-bottom: 0; }
+.markdown-source-view.mod-cm6 .cm-table-widget tr:last-child td {
+  border-bottom: 0 !important;
+}
 
 .markdown-rendered th:last-child,
 .markdown-rendered td:last-child,
 .markdown-source-view.mod-cm6 .cm-table-widget th:last-child,
-.markdown-source-view.mod-cm6 .cm-table-widget td:last-child { border-right: 0; }
+.markdown-source-view.mod-cm6 .cm-table-widget td:last-child {
+  border-right: 0 !important;
+}
 
-.markdown-rendered tbody tr:nth-child(even) {
+/* Full-Row Alternating Shading across the ENTIRE row (Reading View & Live Preview) */
+body:not(.aster-tbl-solid) .markdown-rendered tbody tr:nth-child(even) td,
+body:not(.aster-tbl-solid) .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(even) td,
+.callout[data-callout="table"][data-callout-metadata*="striped"] tbody tr:nth-child(even) td {
   background-color: var(--table-row-odd-background);
 }
 
-.markdown-rendered tbody tr:hover {
+/* Per-table stripe disable: > [!table|no-stripe] */
+.callout[data-callout="table"][data-callout-metadata*="no-stripe"] tbody tr:nth-child(even) td {
+  background-color: var(--table-background);
+}
+
+/* Hover tints the entire row cleanly */
+.markdown-rendered tbody tr:hover td,
+.markdown-source-view.mod-cm6 .cm-table-widget tbody tr:hover td {
   background-color: var(--table-row-background-hover);
 }
 
-/* Optional Left Column as Header (Style Settings, frontmatter cssclasses: [table-left-header], or [!table|left]) */
+/* Header Highlight Mode: Top Row + Left Column (Style Settings or frontmatter cssclasses: [table-both]) */
+body.aster-tbl-both .markdown-rendered tbody td:first-child,
+body.aster-tbl-both .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
 body.aster-table-left-header .markdown-rendered tbody td:first-child,
 body.aster-table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
+.table-both .markdown-rendered tbody td:first-child,
+.table-both .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
 .table-left-header .markdown-rendered tbody td:first-child,
-.table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
-.callout[data-callout="table"][data-callout-metadata*="left"] tbody td:first-child {
+.table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child {
   background-color: var(--table-header-background);
   color: var(--table-header-color);
   font-weight: 600;
   text-align: center;
+}
+
+/* Header Highlight Mode: Left Column Only (Style Settings or frontmatter cssclasses: [table-left]) */
+body.aster-tbl-left .markdown-rendered th,
+body.aster-tbl-left .markdown-source-view.mod-cm6 .cm-table-widget th,
+.table-left .markdown-rendered th,
+.table-left .markdown-source-view.mod-cm6 .cm-table-widget th {
+  background-color: var(--table-background);
+  color: var(--aster-ink);
+  font-weight: 500;
+  text-align: left;
+}
+
+body.aster-tbl-left .markdown-rendered th:first-child,
+body.aster-tbl-left .markdown-source-view.mod-cm6 .cm-table-widget th:first-child,
+body.aster-tbl-left .markdown-rendered tbody td:first-child,
+body.aster-tbl-left .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child,
+.table-left .markdown-rendered th:first-child,
+.table-left .markdown-source-view.mod-cm6 .cm-table-widget th:first-child,
+.table-left .markdown-rendered tbody td:first-child,
+.table-left .markdown-source-view.mod-cm6 .cm-table-widget tbody td:first-child {
+  background-color: var(--table-header-background);
+  color: var(--table-header-color);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Header Highlight Mode: None / Plain Cells (Style Settings or frontmatter cssclasses: [table-plain]) */
+body.aster-tbl-none .markdown-rendered th,
+body.aster-tbl-none .markdown-source-view.mod-cm6 .cm-table-widget th,
+.table-plain .markdown-rendered th,
+.table-plain .markdown-source-view.mod-cm6 .cm-table-widget th {
+  background-color: var(--table-background);
+  color: var(--aster-ink);
+  font-weight: 600;
+  text-align: left;
 }
 
 /* ==========================================================================
@@ -2215,7 +2304,8 @@ body.aster-table-left-header .markdown-source-view.mod-cm6 .cm-table-widget tbod
   border-right: 1px solid var(--aster-rule);
 }
 
-body.aster-table-left-header .callout[data-callout="case"] tbody td:first-child,
+body:is(.aster-tbl-both, .aster-tbl-left, .aster-table-left-header) .callout[data-callout="case"] tbody td:first-child,
+body:is(.aster-tbl-left, .aster-tbl-none) .callout[data-callout="case"] th,
 .callout[data-callout="case"] td,
 .markdown-rendered .callout[data-callout="case"] td {
   background-color: var(--aster-bg);
@@ -2225,9 +2315,17 @@ body.aster-table-left-header .callout[data-callout="case"] tbody td:first-child,
   text-align: left;
   vertical-align: top;
   padding: 12px 16px;
-  border: 0;
-  border-bottom: 1px solid var(--aster-rule);
-  border-right: 1px solid var(--aster-rule);
+  border: 0 !important;
+  border-bottom: 1px solid var(--aster-rule) !important;
+  border-right: 1px solid var(--aster-rule) !important;
+}
+
+body:is(.aster-tbl-left, .aster-tbl-none) .callout[data-callout="case"] th {
+  background-color: var(--aster-tint);
+  color: var(--aster-tabink);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px 16px;
 }
 
 .callout[data-callout="case"] th:last-child,
@@ -2292,8 +2390,66 @@ body.aster-table-left-header .callout[data-callout="case"] tbody td:first-child,
   margin: 0;
 }
 
+/* Per-Table Header Highlight Overrides via [!table|top], [!table|both], [!table|left], [!table|left-col], [!table|left-only], [!table|plain] */
+.callout[data-callout="table"][data-callout-metadata*="top"] th {
+  background-color: var(--table-header-background) !important;
+  color: var(--table-header-color) !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+.callout[data-callout="table"][data-callout-metadata*="top"] tbody td:first-child {
+  background-color: var(--table-background) !important;
+  color: var(--aster-ink) !important;
+  font-weight: 400 !important;
+  text-align: left !important;
+}
+body:not(.aster-tbl-solid) .callout[data-callout="table"][data-callout-metadata*="top"]:not([data-callout-metadata*="no-stripe"]) tbody tr:nth-child(even) td:first-child {
+  background-color: var(--table-row-odd-background) !important;
+}
+
+.callout[data-callout="table"]:is([data-callout-metadata*="both"], [data-callout-metadata*="left"]) th {
+  background-color: var(--table-header-background) !important;
+  color: var(--table-header-color) !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+.callout[data-callout="table"]:is([data-callout-metadata*="both"], [data-callout-metadata*="left"]) tbody td:first-child {
+  background-color: var(--table-header-background) !important;
+  color: var(--table-header-color) !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+
+.callout[data-callout="table"][data-callout-metadata*="left-col"] th {
+  background-color: var(--table-background) !important;
+  color: var(--aster-ink) !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+}
+.callout[data-callout="table"][data-callout-metadata*="left-col"] th:first-child,
+.callout[data-callout="table"][data-callout-metadata*="left-col"] tbody td:first-child {
+  background-color: var(--table-header-background) !important;
+  color: var(--table-header-color) !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+
 .callout[data-callout="table"][data-callout-metadata*="left-only"] thead {
   display: none;
+}
+
+.callout[data-callout="table"][data-callout-metadata*="plain"] th,
+.callout[data-callout="table"][data-callout-metadata*="plain"] tbody td:first-child {
+  background-color: var(--table-background) !important;
+  color: var(--aster-ink) !important;
+  font-weight: 400 !important;
+  text-align: left !important;
+}
+.callout[data-callout="table"][data-callout-metadata*="plain"] th {
+  font-weight: 600 !important;
+}
+body:not(.aster-tbl-solid) .callout[data-callout="table"][data-callout-metadata*="plain"]:not([data-callout-metadata*="no-stripe"]) tbody tr:nth-child(even) td:first-child {
+  background-color: var(--table-row-odd-background) !important;
 }
 
 /* Adjustable column widths for BOTH [!case|...] and [!table|...]

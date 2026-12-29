@@ -33,7 +33,8 @@ If you use the **Style Settings** plugin, Aster exposes options under **Aster**:
 - **Subtle dotted paper in notes** (Comet scratchpad dot grid)
 - **Hide empty-tab Aster sparkle**
 - **Compact file explorer**
-- **Style left table column as header**
+- **Table Header Highlight:** `Top row only` *(default)*, `Top row + Left column`, `Left column only`, or `None (plain cells)` *(override per table with `[!table|top]`, `[!table|both]`, `[!table|left-col]`, `[!table|left-only]`, or `[!table|plain]`)*
+- **Table Row Shading:** `Alternating rows (full row)` *(default)* or `Solid (no alternating rows)` *(override per table with `[!table|no-stripe]` or `[!table|striped]`)*
 - **Use plain rose bullets** (disables colorful depth-coded bullet shapes & indentation guides)
 
 ## Installation
