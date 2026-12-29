@@ -67,13 +67,15 @@ settings:
         value: aster-still
   - id: aster-surface-style
     title: Background Surface
-    description: Choose between Petal / Velvet (default), Oat / Umber, or Paper / Charcoal.
+    description: Choose between Petal / Velvet (default), Cloud / Midnight, Oat / Umber, or Paper / Charcoal.
     type: class-select
     allowEmpty: false
     default: aster-surface-petal
     options:
-      - label: Petal / Velvet — Soft blush-tinted paper (#fdf7f8)
+      - label: Petal / Velvet — Airy blush porcelain (#fffbfc)
         value: aster-surface-petal
+      - label: Cloud / Midnight — Airy warm off-white (#fffdf9)
+        value: aster-surface-cloud
       - label: Oat / Umber — Warm almond linen (#f9f6f0)
         value: aster-surface-oat
       - label: Paper / Charcoal — Orbit & Comet crisp white (#ffffff)
@@ -334,20 +336,20 @@ body.aster-body-sans {
 }
 
 /* --------------------------------------------------------------------------
-   LIGHT MODE — Aster Petal (Soft Blush Paper: #fdf7f8 on #efe0e5 frame)
+   LIGHT MODE — Aster Petal (Airy Blush Porcelain: #fffbfc on #f5eaee frame)
    -------------------------------------------------------------------------- */
 
 .theme-light {
   color-scheme: light;
 
-  /* Surfaces (Aster Petal — whisper-soft blush paper) */
-  --aster-frame: #efe0e5;
-  --aster-bg: #fdf7f8;
-  --aster-pale: #f7edf0;
-  --aster-soft: #f3e7eb;
-  --aster-dayband: #efe0e5;
-  --aster-rule: #e6d6dc;
-  --aster-edge: #d8c2ca;
+  /* Surfaces (Aster Petal — airy whisper-blush porcelain) */
+  --aster-frame: #f5eaee;
+  --aster-bg: #fffbfc;
+  --aster-pale: #fbf4f6;
+  --aster-soft: #f8eff2;
+  --aster-dayband: #f5eaee;
+  --aster-rule: #ece0e4;
+  --aster-edge: #e0ced4;
   --aster-ink: #463a42;
   --aster-dim: #7d6e78;
   --aster-faint: #a1929c;
@@ -415,8 +417,8 @@ body.aster-body-sans {
   --aster-red-bg: #fdebec;
   --aster-purple-bg: #f1edfa;
   --aster-brown-bg: #f5efe9;
-  --aster-slate-bg: #f0eff4;
-  --aster-gray-bg: #f3e7eb;
+  --aster-slate-bg: #f1f0f5;
+  --aster-gray-bg: #f6eff1;
 
   /* Halo Header Pills (Light — crisp pastel + subtle ring border) */
   --aster-halo2-bg: #f5dce3; --aster-halo2-bd: #e6b8c6; --aster-halo2-ink: #a84866;
@@ -463,14 +465,14 @@ body.aster-body-sans {
   --color-pink: var(--aster-pink);
   --color-pink-rgb: var(--aster-pink-rgb);
 
-  --color-base-00: #fdf7f8;
-  --color-base-05: #fbf2f4;
-  --color-base-10: #f7edf0;
-  --color-base-20: #f3e7eb;
-  --color-base-25: #efe0e5;
-  --color-base-30: #e6d6dc;
-  --color-base-35: #d8c2ca;
-  --color-base-40: #bfabb4;
+  --color-base-00: #fffbfc;
+  --color-base-05: #fdf7f9;
+  --color-base-10: #fbf4f6;
+  --color-base-20: #f8eff2;
+  --color-base-25: #f5eaee;
+  --color-base-30: #ece0e4;
+  --color-base-35: #e0ced4;
+  --color-base-40: #c7b4bc;
   --color-base-50: #a1929c;
   --color-base-60: #7d6e78;
   --color-base-70: #5e505a;
@@ -509,7 +511,7 @@ body.aster-body-sans {
 
   /* Interactive & Accents */
   --interactive-normal: var(--aster-soft);
-  --interactive-hover: #ebd9df;
+  --interactive-hover: #f2e4e9;
   --interactive-accent: var(--aster-btn);
   --interactive-accent-hover: #dfa3b3;
   --text-on-accent: var(--aster-on);
@@ -604,7 +606,7 @@ body.aster-body-sans {
   --table-header-background-hover: var(--aster-tab);
   --table-header-color: var(--aster-tabink);
   --table-row-even-background: var(--aster-bg);
-  --table-row-odd-background: rgba(247, 237, 240, 0.72);
+  --table-row-odd-background: rgba(251, 244, 246, 0.72);
   --table-row-background-hover: var(--aster-tint);
   --table-border-color: var(--aster-rule);
   --table-header-border-color: var(--aster-rule);
@@ -613,9 +615,9 @@ body.aster-body-sans {
   --scrollbar-thumb-bg: rgba(125, 110, 120, 0.22);
   --scrollbar-active-thumb-bg: rgba(204, 123, 145, 0.55);
 
-  --graph-line: #e6d6dc;
+  --graph-line: #ece0e4;
   --graph-node: #7d6e78;
-  --graph-node-unresolved: #bfabb4;
+  --graph-node-unresolved: #c7b4bc;
   --graph-node-focused: #cc7b91;
   --graph-node-tag: #5d87a4;
   --graph-node-attachment: #458a85;
@@ -913,7 +915,41 @@ body.aster-body-sans {
   --shadow-l: 0 10px 32px rgba(0, 0, 0, 0.55);
 }
 
-/* Surface Shade Presets (Style Settings -> Background Surface: Petal default, Oat, Paper) */
+/* Surface Shade Presets (Style Settings -> Background Surface: Petal default, Cloud, Oat, Paper) */
+.theme-light.aster-surface-cloud {
+  --aster-frame: #efeae2;
+  --aster-bg: #fffdf9;
+  --aster-pale: #f7f3ed;
+  --aster-soft: #f3eee7;
+  --aster-dayband: #efeae2;
+  --aster-rule: #e7e0d8;
+  --aster-edge: #d9d0c6;
+  --aster-ink: #423c47;
+  --aster-dim: #78727f;
+  --aster-faint: #9d96a5;
+  --aster-slate-bg: #f0f2f5;
+  --aster-gray-bg: #f3eee7;
+  --interactive-hover: #eae3da;
+  --table-row-odd-background: rgba(247, 243, 237, 0.72);
+}
+
+.theme-dark.aster-surface-cloud {
+  --aster-frame: #12141c;
+  --aster-bg: #181a24;
+  --aster-pale: #202330;
+  --aster-soft: #282c3c;
+  --aster-dayband: #2d3245;
+  --aster-rule: #34394d;
+  --aster-edge: #464d66;
+  --aster-ink: #e3e6f2;
+  --aster-dim: #949bb5;
+  --aster-faint: #6c738c;
+  --aster-slate-bg: #222635;
+  --aster-gray-bg: #282c3c;
+  --interactive-hover: #303549;
+  --table-row-odd-background: rgba(32, 35, 48, 0.52);
+}
+
 .theme-light.aster-surface-oat {
   --aster-frame: #e7e0d4;
   --aster-bg: #f9f6f0;

@@ -4,7 +4,7 @@
 
 ## Highlights
 
-- **Light & Dark modes (3 curated Background Surfaces):** Defaults to **Petal & Velvet** — whisper-soft blush paper (`#fdf7f8` / `#f7edf0`) and deep plum-velvet (`#1f1820` / `#281f2a`) — plus **Oat / Umber** (`#f9f6f0` / `#1b1917`) and **Paper / Charcoal** (`#ffffff` / `#1c1c1b`) selectable in Style Settings.
+- **Light & Dark modes (4 curated Background Surfaces):** Defaults to **Petal & Velvet** — airy whisper-blush porcelain (`#fffbfc` / `#fbf4f6`) and deep plum-velvet (`#1f1820` / `#281f2a`) — plus **Cloud / Midnight** (`#fffdf9` / `#181a24`), **Oat / Umber** (`#f9f6f0` / `#1b1917`), and **Paper / Charcoal** (`#ffffff` / `#1c1c1b`) selectable in Style Settings.
 - **Flexible Typography:** Defaults to crisp **Inter** for UI & notes with embedded variable **JetBrains Mono** (`100–800`) for code — plus embedded variable **Lexend** (`300–800`) and hybrid mono/sans pairings selectable in Style Settings with zero system font installation needed.
 - **Floating-card workspace:** Soft rounded sidebar, editor, and vault-switcher cards, floating pill tabs, dashed breadcrumb header, and a floating bottom-right status pill.
 - **Expressive study formatting:**
@@ -25,7 +25,7 @@
 If you use the **Style Settings** plugin, Aster exposes options under **Aster**:
 
 - **Color Feel:** `Mist` *(default)*, `Gleam`, `Halo`, or `Still`
-- **Background Surface:** `Petal / Velvet` *(default)*, `Oat / Umber`, or `Paper / Charcoal`
+- **Background Surface:** `Petal / Velvet` *(default)*, `Cloud / Midnight`, `Oat / Umber`, or `Paper / Charcoal`
 - **Highlight Color:** `Blush Rose` *(default)*, `Sunbeam Yellow`, `Warm Peach`, `Sage Mint`, `Seafoam Teal`, `Sky Blue`, or `Sleep Lavender` *(plus inline `<mark class="hl-yellow">` etc. for multi-color notes)*
 - **Font Pairing:** `Inter` *(default)*, `Inter Notes + JetBrains Mono UI & Headings`, `Lexend`, `Lexend Notes + JetBrains Mono UI & Headings`, or `JetBrains Mono (Orbit & Comet)`
 - **Left-align inline note titles**
