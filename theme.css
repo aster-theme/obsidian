@@ -55,33 +55,25 @@ settings:
     description: Choose your preferred Aster color feel and heading style.
     type: class-select
     allowEmpty: false
-    default: aster-halo
+    default: aster-mist
     options:
-      - label: Halo — Underlined H1, pastel pill H2-H5, plain green H6
-        value: aster-halo
-      - label: Mist — Soft, muted, dusty tones
+      - label: Mist — Soft, muted, dusty tones (default)
         value: aster-mist
       - label: Gleam — Brighter, livelier accents
         value: aster-gleam
+      - label: Halo — Underlined H1, pastel pill H2-H5, plain green H6
+        value: aster-halo
       - label: Still — Quiet monochrome Orbit & Comet ink
         value: aster-still
   - id: aster-surface-style
     title: Background Surface
-    description: Choose your preferred blush, parchment, cream, oat, or neutral paper background shade.
+    description: Choose between Petal / Velvet (default), Oat / Umber, or Paper / Charcoal.
     type: class-select
     allowEmpty: false
     default: aster-surface-petal
     options:
       - label: Petal / Velvet — Soft blush-tinted paper (#fdf7f8)
         value: aster-surface-petal
-      - label: Dawn / Dusk — Rosé Pine Dawn ivory (#fffaf3)
-        value: aster-surface-dawn
-      - label: Parchment / Twilight — Deeper Rosé Pine Dawn (#faf4ed)
-        value: aster-surface-parchment
-      - label: Cloud / Midnight — Airy warm off-white (#fffdf9)
-        value: aster-surface-cloud
-      - label: Cream / Espresso — Warm buttercream paper (#fcf6ea)
-        value: aster-surface-cream
       - label: Oat / Umber — Warm almond linen (#f9f6f0)
         value: aster-surface-oat
       - label: Paper / Charcoal — Orbit & Comet crisp white (#ffffff)
@@ -157,6 +149,10 @@ settings:
   - id: aster-table-left-header
     title: Style left table column as header
     description: Highlight the leftmost column of tables like the top header row (or use [!table|left] per table).
+    type: class-toggle
+  - id: aster-plain-bullets
+    title: Use plain rose bullets
+    description: Turn off colorful depth-coded bullet shapes and indentation guides.
     type: class-toggle
 */
 
@@ -917,143 +913,7 @@ body.aster-body-sans {
   --shadow-l: 0 10px 32px rgba(0, 0, 0, 0.55);
 }
 
-/* Surface Shade Presets (Style Settings -> Background Surface) */
-.theme-light.aster-surface-cloud {
-  --aster-frame: #efeae2;
-  --aster-bg: #fffdf9;
-  --aster-pale: #f7f3ed;
-  --aster-soft: #f3eee7;
-  --aster-dayband: #efeae2;
-  --aster-rule: #e7e0d8;
-  --aster-edge: #d9d0c6;
-  --aster-ink: #423c47;
-  --aster-dim: #78727f;
-  --aster-faint: #9d96a5;
-  --aster-slate-bg: #f0f2f5;
-  --aster-gray-bg: #f3eee7;
-  --interactive-hover: #eae3da;
-  --table-row-odd-background: rgba(247, 243, 237, 0.72);
-}
-
-.theme-dark.aster-surface-cloud {
-  --aster-frame: #12141c;
-  --aster-bg: #181a24;
-  --aster-pale: #202330;
-  --aster-soft: #282c3c;
-  --aster-dayband: #2d3245;
-  --aster-rule: #34394d;
-  --aster-edge: #464d66;
-  --aster-ink: #e3e6f2;
-  --aster-dim: #949bb5;
-  --aster-faint: #6c738c;
-  --aster-slate-bg: #222635;
-  --aster-gray-bg: #282c3c;
-  --interactive-hover: #303549;
-  --table-row-odd-background: rgba(32, 35, 48, 0.52);
-}
-
-.theme-light.aster-surface-parchment {
-  --aster-frame: #e9dfd5;
-  --aster-bg: #faf4ed;
-  --aster-pale: #f2e9e1;
-  --aster-soft: #eee4db;
-  --aster-dayband: #e9dfd5;
-  --aster-rule: #dfd3c9;
-  --aster-edge: #cfc1b6;
-  --aster-ink: #4a4152;
-  --aster-dim: #797182;
-  --aster-faint: #9b93a5;
-  --aster-slate-bg: #eceef1;
-  --aster-gray-bg: #eee4db;
-  --interactive-hover: #e5d8cd;
-  --table-row-odd-background: rgba(242, 233, 225, 0.72);
-}
-
-.theme-dark.aster-surface-parchment {
-  --aster-frame: #12101b;
-  --aster-bg: #191724;
-  --aster-pale: #1f1d2e;
-  --aster-soft: #26233a;
-  --aster-dayband: #2b2742;
-  --aster-rule: #36324d;
-  --aster-edge: #4c4769;
-  --aster-ink: #e0def4;
-  --aster-dim: #908caa;
-  --aster-faint: #6e6a86;
-  --aster-slate-bg: #232136;
-  --aster-gray-bg: #26233a;
-  --interactive-hover: #302c47;
-  --table-row-odd-background: rgba(31, 29, 46, 0.52);
-}
-
-.theme-light.aster-surface-cream {
-  --aster-frame: #ece0cb;
-  --aster-bg: #fcf6ea;
-  --aster-pale: #f5ecdc;
-  --aster-soft: #f0e6d4;
-  --aster-dayband: #ece0cb;
-  --aster-rule: #e2d5be;
-  --aster-edge: #d3c3a8;
-  --aster-ink: #443c34;
-  --aster-dim: #7b7166;
-  --aster-faint: #9f9488;
-  --aster-slate-bg: #eeefe9;
-  --aster-gray-bg: #f0e6d4;
-  --interactive-hover: #e7dac4;
-  --table-row-odd-background: rgba(245, 236, 220, 0.72);
-}
-
-.theme-dark.aster-surface-cream {
-  --aster-frame: #151311;
-  --aster-bg: #1d1a18;
-  --aster-pale: #26221f;
-  --aster-soft: #302b27;
-  --aster-dayband: #36302c;
-  --aster-rule: #3f3934;
-  --aster-edge: #544c45;
-  --aster-ink: #ece5dc;
-  --aster-dim: #a69d92;
-  --aster-faint: #7a7167;
-  --aster-slate-bg: #292624;
-  --aster-gray-bg: #302b27;
-  --interactive-hover: #39332e;
-  --table-row-odd-background: rgba(38, 34, 31, 0.52);
-}
-
-.theme-light.aster-surface-dawn {
-  --aster-frame: #f2e9e1;
-  --aster-bg: #fffaf3;
-  --aster-pale: #faf4ed;
-  --aster-soft: #f4ede8;
-  --aster-dayband: #f2e9e1;
-  --aster-rule: #e6dcd5;
-  --aster-edge: #d8cbc4;
-  --aster-ink: #473f4d;
-  --aster-dim: #797280;
-  --aster-faint: #9e96a6;
-  --aster-slate-bg: #eff1f4;
-  --aster-gray-bg: #f4ede8;
-  --interactive-hover: #ebe1d9;
-  --table-row-odd-background: rgba(250, 244, 237, 0.72);
-}
-
-.theme-dark.aster-surface-dawn {
-  --aster-frame: #151320;
-  --aster-bg: #1c1929;
-  --aster-pale: #242034;
-  --aster-soft: #2c273f;
-  --aster-dayband: #312c45;
-  --aster-rule: #3a344f;
-  --aster-edge: #4e4768;
-  --aster-ink: #e4e0ef;
-  --aster-dim: #9a93b0;
-  --aster-faint: #706a87;
-  --aster-slate-bg: #262535;
-  --aster-gray-bg: #2b273c;
-  --interactive-hover: #352f4a;
-  --table-row-odd-background: rgba(36, 32, 52, 0.52);
-}
-
+/* Surface Shade Presets (Style Settings -> Background Surface: Petal default, Oat, Paper) */
 .theme-light.aster-surface-oat {
   --aster-frame: #e7e0d4;
   --aster-bg: #f9f6f0;
@@ -1469,58 +1329,58 @@ body.aster-still .HyperMD-header.HyperMD-header-1 {
   border-bottom: 1.5px solid var(--aster-rule);
 }
 
-/* Default Color Feel — Halo (H1 underlined, H2-H5 crisp borderless pastel halo pills, H6 plain sage green) */
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h2,
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .HyperMD-header.HyperMD-header-2 .cm-header-2 {
+/* Halo Color Feel — H1 underlined, H2-H5 crisp borderless pastel halo pills, H6 plain sage green */
+body.aster-halo .markdown-rendered h2,
+body.aster-halo .HyperMD-header.HyperMD-header-2 .cm-header-2 {
   background-color: var(--aster-halo2-bg);
   color: var(--aster-halo2-ink);
   padding: 2px 11px;
   border-radius: 8px;
 }
 
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h2 {
+body.aster-halo .markdown-rendered h2 {
   display: inline-block;
 }
 
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h3,
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .HyperMD-header.HyperMD-header-3 .cm-header-3 {
+body.aster-halo .markdown-rendered h3,
+body.aster-halo .HyperMD-header.HyperMD-header-3 .cm-header-3 {
   background-color: var(--aster-halo3-bg);
   color: var(--aster-halo3-ink);
   padding: 2px 10px;
   border-radius: 8px;
 }
 
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h3 {
+body.aster-halo .markdown-rendered h3 {
   display: inline-block;
 }
 
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h4,
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .HyperMD-header.HyperMD-header-4 .cm-header-4 {
+body.aster-halo .markdown-rendered h4,
+body.aster-halo .HyperMD-header.HyperMD-header-4 .cm-header-4 {
   background-color: var(--aster-halo4-bg);
   color: var(--aster-halo4-ink);
   padding: 2px 9px;
   border-radius: 7px;
 }
 
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h4 {
+body.aster-halo .markdown-rendered h4 {
   display: inline-block;
 }
 
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h5,
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .HyperMD-header.HyperMD-header-5 .cm-header-5 {
+body.aster-halo .markdown-rendered h5,
+body.aster-halo .HyperMD-header.HyperMD-header-5 .cm-header-5 {
   background-color: var(--aster-halo5-bg);
   color: var(--aster-halo5-ink);
   padding: 2px 9px;
   border-radius: 7px;
 }
 
-body:not(.aster-mist):not(.aster-gleam):not(.aster-still) .markdown-rendered h5 {
+body.aster-halo .markdown-rendered h5 {
   display: inline-block;
 }
 
-/* Mist & Gleam Color Feels — Sage Pill H6 */
-body:is(.aster-mist, .aster-gleam) .markdown-rendered h6 {
-  display: inline-block;
+/* Default Mist & Gleam Color Feels — Sage Pill H6 */
+body:not(.aster-halo):not(.aster-still) .markdown-rendered h6,
+body:not(.aster-halo):not(.aster-still) .HyperMD-header.HyperMD-header-6 .cm-header-6 {
   color: var(--aster-sage);
   background-color: var(--aster-green-bg);
   padding: 2px 9px;
@@ -1528,6 +1388,10 @@ body:is(.aster-mist, .aster-gleam) .markdown-rendered h6 {
   font-size: 0.82em;
   letter-spacing: 0.07em;
   text-transform: uppercase;
+}
+
+body:not(.aster-halo):not(.aster-still) .markdown-rendered h6 {
+  display: inline-block;
 }
 
 /* Bold, Italic, Bold+Italic (Underwater expressiveness in Aster tones) */
@@ -1619,9 +1483,16 @@ body.aster-hl-purple { --text-highlight-bg: var(--aster-hl-purple); }
   text-underline-offset: 3px;
 }
 
-/* Rose Bullet Markers */
+/* Colorful Depth-Coded Bullets + Distinct Shape per Indentation Level + Tinted Indentation Guides
+   L1: Rose ●  |  L2: Gold ○  |  L3: Pine ◆  |  L4: Iris ›  |  L5: Foam ✦  |  L6: Sage – */
+
 .markdown-rendered ul > li::marker,
 .markdown-rendered ol > li::marker {
+  color: var(--aster-rose);
+  font-weight: 600;
+}
+
+.cm-s-obsidian .cm-formatting-list-ol {
   color: var(--aster-rose);
   font-weight: 600;
 }
@@ -1629,11 +1500,142 @@ body.aster-hl-purple { --text-highlight-bg: var(--aster-hl-purple); }
 .cm-s-obsidian .cm-formatting-list-ul .list-bullet::after,
 .list-bullet::after {
   background-color: var(--aster-rose);
+  box-sizing: border-box;
+  transition: transform 120ms ease, background-color 120ms ease;
 }
 
-.cm-s-obsidian .cm-formatting-list-ol {
-  color: var(--aster-rose);
-  font-weight: 600;
+/* Level 1 — Rose Filled Circle ● */
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) > li > .list-bullet::after,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-1 .list-bullet::after {
+  width: 6px;
+  height: 6px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--aster-rose);
+  transform: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Level 2 — Gold Hollow Ring ○ */
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) :is(ul, ol) > li > .list-bullet::after,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-2 .list-bullet::after {
+  width: 6.5px;
+  height: 6.5px;
+  border: 1.7px solid var(--aster-gold);
+  border-radius: 50%;
+  background-color: transparent;
+  transform: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Level 3 — Pine Soft Diamond ◆ */
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) > li > .list-bullet::after,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-3 .list-bullet::after {
+  width: 5.8px;
+  height: 5.8px;
+  border: 0;
+  border-radius: 1.4px;
+  background-color: var(--aster-pine);
+  transform: rotate(45deg);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Level 4 — Iris Minimal Chevron › */
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) > li > .list-bullet::after,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-4 .list-bullet::after {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--aster-iris);
+  transform: none;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Level 5 — Foam Aster Four-Point Sparkle ✦ */
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) > li > .list-bullet::after,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-5 .list-bullet::after {
+  width: 9.5px;
+  height: 9.5px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--aster-foam);
+  transform: none;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2c1.2 5.2 2.8 6.8 10 10-7.2 3.2-8.8 4.8-10 10-1.2-5.2-2.8-6.8-10-10 7.2-3.2 8.8-4.8 10-10z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2c1.2 5.2 2.8 6.8 10 10-7.2 3.2-8.8 4.8-10 10-1.2-5.2-2.8-6.8-10-10 7.2-3.2 8.8-4.8 10-10z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Level 6+ — Sage Rounded Pill Dash – */
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) > li > .list-bullet::after,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-6 .list-bullet::after {
+  width: 7px;
+  height: 2px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--aster-sage);
+  transform: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Depth-colored Ordered List Numbers (1., 2., ...) */
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) :is(ul, ol) > li::marker,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-2 .cm-formatting-list-ol { color: var(--aster-gold); }
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) > li::marker,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-3 .cm-formatting-list-ol { color: var(--aster-pine); }
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) > li::marker,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-4 .cm-formatting-list-ol { color: var(--aster-iris); }
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) > li::marker,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-5 .cm-formatting-list-ol { color: var(--aster-foam); }
+body:not(.aster-plain-bullets) .markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) > li::marker,
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .HyperMD-list-line-6 .cm-formatting-list-ol { color: var(--aster-sage); }
+
+/* Depth-Tinted Subtle Indentation Guides (matches parent bullet color in Live Preview & Reading View) */
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .cm-line .cm-indent:nth-of-type(1)::before,
+body:not(.aster-plain-bullets) .markdown-rendered.show-indentation-guide :is(ul, ol) > li > :is(ul, ol)::before {
+  border-inline-end-color: color-mix(in srgb, var(--aster-rose) 42%, transparent);
+  background-color: color-mix(in srgb, var(--aster-rose) 42%, transparent);
+}
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .cm-line .cm-indent:nth-of-type(2)::before,
+body:not(.aster-plain-bullets) .markdown-rendered.show-indentation-guide :is(ul, ol) :is(ul, ol) > li > :is(ul, ol)::before {
+  border-inline-end-color: color-mix(in srgb, var(--aster-gold) 44%, transparent);
+  background-color: color-mix(in srgb, var(--aster-gold) 44%, transparent);
+}
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .cm-line .cm-indent:nth-of-type(3)::before,
+body:not(.aster-plain-bullets) .markdown-rendered.show-indentation-guide :is(ul, ol) :is(ul, ol) :is(ul, ol) > li > :is(ul, ol)::before {
+  border-inline-end-color: color-mix(in srgb, var(--aster-pine) 44%, transparent);
+  background-color: color-mix(in srgb, var(--aster-pine) 44%, transparent);
+}
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .cm-line .cm-indent:nth-of-type(4)::before,
+body:not(.aster-plain-bullets) .markdown-rendered.show-indentation-guide :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) > li > :is(ul, ol)::before {
+  border-inline-end-color: color-mix(in srgb, var(--aster-iris) 44%, transparent);
+  background-color: color-mix(in srgb, var(--aster-iris) 44%, transparent);
+}
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .cm-line .cm-indent:nth-of-type(5)::before,
+body:not(.aster-plain-bullets) .markdown-rendered.show-indentation-guide :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) > li > :is(ul, ol)::before {
+  border-inline-end-color: color-mix(in srgb, var(--aster-foam) 44%, transparent);
+  background-color: color-mix(in srgb, var(--aster-foam) 44%, transparent);
+}
+body:not(.aster-plain-bullets) .markdown-source-view.mod-cm6 .cm-line .cm-indent:nth-of-type(6)::before,
+body:not(.aster-plain-bullets) .markdown-rendered.show-indentation-guide :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) > li > :is(ul, ol)::before {
+  border-inline-end-color: color-mix(in srgb, var(--aster-sage) 44%, transparent);
+  background-color: color-mix(in srgb, var(--aster-sage) 44%, transparent);
 }
 
 /* Orbit & Comet Blush Checkboxes */
@@ -1753,7 +1755,7 @@ a.tag:hover {
   box-shadow: none;
 }
 
-.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover > .callout:not([data-callout="case"]):not([data-callout="table"]) {
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover > .callout:not([data-callout="case"]):not([data-callout="table"]):not([data-callout="multi-column"]):not([data-callout="cols"]) {
   box-shadow: inset 4px 0 0 0 rgb(var(--callout-color)), 0 0 0 1px var(--aster-edge);
 }
 
@@ -2314,6 +2316,100 @@ body.aster-table-left-header .callout[data-callout="case"] tbody td:first-child,
 .callout[data-callout="table"][data-callout-metadata*="80-20"] :is(th, td):first-child { width: 80%; }
 .callout[data-callout="case"][data-callout-metadata*="80-20"] :is(th, td):nth-child(2),
 .callout[data-callout="table"][data-callout-metadata*="80-20"] :is(th, td):nth-child(2) { width: 20%; }
+
+/* Custom [!multi-column] / [!cols] — Side-by-Side Callouts & Cards (Zero-Plugin MCL) */
+.callout[data-callout="multi-column"],
+.callout[data-callout="cols"] {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+  --callout-color: var(--aster-love-rgb);
+  --aster-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='7.5' height='16' rx='2'/%3E%3Crect x='13.5' y='4' width='7.5' height='16' rx='2'/%3E%3C/svg%3E");
+  --aster-icon-size: 14px;
+}
+
+.callout[data-callout="multi-column"] > .callout-title,
+.callout[data-callout="cols"] > .callout-title {
+  display: none;
+}
+
+/* Optional pink uppercase section title: > [!multi-column|titled] Comparison */
+.callout[data-callout="multi-column"][data-callout-metadata*="titled"] > .callout-title,
+.callout[data-callout="cols"][data-callout-metadata*="titled"] > .callout-title {
+  display: flex;
+  padding: 0 2px 7px;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aster-love);
+}
+
+.callout[data-callout="multi-column"][data-callout-metadata*="titled"] > .callout-title .callout-icon svg,
+.callout[data-callout="cols"][data-callout-metadata*="titled"] > .callout-title .callout-icon svg {
+  display: none;
+}
+
+.callout[data-callout="multi-column"][data-callout-metadata*="titled"] > .callout-title .callout-title-inner,
+.callout[data-callout="cols"][data-callout-metadata*="titled"] > .callout-title .callout-title-inner {
+  color: var(--aster-love);
+  font-weight: 600;
+}
+
+.callout[data-callout="multi-column"] > .callout-content,
+.callout[data-callout="cols"] > .callout-content {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+.callout[data-callout="multi-column"] > .callout-content > *,
+.callout[data-callout="cols"] > .callout-content > * {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.callout[data-callout="multi-column"] > .callout-content > p:empty,
+.callout[data-callout="cols"] > .callout-content > p:empty {
+  display: none;
+}
+
+.callout[data-callout="multi-column"] > .callout-content > .callout,
+.callout[data-callout="cols"] > .callout-content > .callout {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Optional adjustable 2-column ratios for [!multi-column|30-70], [!cols|40-60], etc. */
+.callout:is([data-callout="multi-column"], [data-callout="cols"])[data-callout-metadata*="25-75"] > .callout-content > :first-child { flex: 0 0 calc(25% - 6px); }
+.callout:is([data-callout="multi-column"], [data-callout="cols"])[data-callout-metadata*="30-70"] > .callout-content > :first-child { flex: 0 0 calc(30% - 6px); }
+.callout:is([data-callout="multi-column"], [data-callout="cols"])[data-callout-metadata*="35-65"] > .callout-content > :first-child { flex: 0 0 calc(35% - 6px); }
+.callout:is([data-callout="multi-column"], [data-callout="cols"])[data-callout-metadata*="40-60"] > .callout-content > :first-child { flex: 0 0 calc(40% - 6px); }
+.callout:is([data-callout="multi-column"], [data-callout="cols"])[data-callout-metadata*="60-40"] > .callout-content > :first-child { flex: 0 0 calc(60% - 6px); }
+.callout:is([data-callout="multi-column"], [data-callout="cols"])[data-callout-metadata*="65-35"] > .callout-content > :first-child { flex: 0 0 calc(65% - 6px); }
+.callout:is([data-callout="multi-column"], [data-callout="cols"])[data-callout-metadata*="70-30"] > .callout-content > :first-child { flex: 0 0 calc(70% - 6px); }
+.callout:is([data-callout="multi-column"], [data-callout="cols"])[data-callout-metadata*="75-25"] > .callout-content > :first-child { flex: 0 0 calc(75% - 6px); }
+
+/* Stack columns gracefully on narrow phone screens */
+@media (max-width: 600px) {
+  .callout[data-callout="multi-column"] > .callout-content,
+  .callout[data-callout="cols"] > .callout-content {
+    flex-direction: column;
+  }
+  .callout:is([data-callout="multi-column"], [data-callout="cols"])[data-callout-metadata] > .callout-content > :first-child {
+    flex: 1 1 auto;
+  }
+}
 
 /* ==========================================================================
    7. CODE BLOCKS & INLINE CODE
